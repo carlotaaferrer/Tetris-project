@@ -1,0 +1,35 @@
+#ifndef JOC_H
+#define JOC_H
+
+#include "Tauler.h"
+#include "Figura.h"
+
+class Joc
+{
+public:
+
+	Tauler getTauler() const { return m_tauler; }
+	Figura getFigura() const { return m_figura; }
+	int getPuntuacio() const { return m_puntuacio; }
+	int getNivell() const { return m_nivell; }
+
+	void setPuntuacio(int& puntuacio) puntuacio = m_puntuacio {}
+	void setNivell(int& nivell) nivell = m_nivell {}
+
+	void inicialitza(const string& nomFitxer);
+	bool giraFigura(DireccioGir direccio);
+	bool mouFigura(int dirX);
+	int baixaFigura();
+	void escriuTauler(const string& nomFitxer);
+
+	Joc() : m_puntuacio(0), m_nivell(0) {}
+
+private:
+	Tauler m_tauler;
+	Figura m_figuraBaixant;
+	int m_puntuacio;
+	int m_nivell;
+
+};
+
+#endif
