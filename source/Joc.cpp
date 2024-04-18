@@ -4,7 +4,7 @@
 
 using namespace std;
 
-void inicialitza(const string& nomFitxer)
+void Joc::inicialitza(const string& nomFitxer)
 {
 	ifstream Fitxer;
 	Fitxer.open(nomFitxer);
@@ -26,7 +26,7 @@ void inicialitza(const string& nomFitxer)
 	}
 }
 
-bool giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un valor del 0 al 3
+bool Joc::giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un valor del 0 al 3
 {
 	m_figuraBaixant.girar(direccio);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
@@ -46,7 +46,7 @@ bool giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un valor
 	return !xoquen; //sempre retornem que no xoquen perque l'objectiu d'aquesta funcio es arreglar el xoc entre dues figures perque no passi
 }	
 
-bool mouFigura(int desplacament)
+bool Joc::mouFigura(int desplacament)
 {
 	m_figuraBaixant.desplacamentLateral(desplacament);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
@@ -59,12 +59,40 @@ bool mouFigura(int desplacament)
 	return !xoquen; //retorna sempre !xoquen ja que l'objectiu de la funcio es arreglar un joc si al moure xoquen
 }
 
-int baixaFigura()
+int Joc::baixaFigura()
 {
+	int nFiles = 0;
+	m_figuraBaixant.desplacamentAbaix();
+
+	if (m_tauler.xocaFigura(m_figuraBaixant))
+	{
+		// no se que fer si xoquen les figures
+
+	}
+	return nFiles;
 
 }
 
-void escriuTauler(const string& nomFitxer)
+void Joc::escriuTauler(const string& nomFitxer)
 {
+	ofstream fitxer;
+	fitxer.open(nomfitxer);
+
+	if (fitxer.is_open())
+	{
+
+
+		for (int i = 0; i < MAX_FILES; i++)
+		{
+			for (int j = 0; j < MAX_COLUMNES; j++)
+			{
+				fitxer << tauler[i][j] << " ";
+
+			}
+			fitxer << endl;
+		}
+		fitxer.close();
+	}
+
 
 }
