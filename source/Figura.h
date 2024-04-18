@@ -1,6 +1,7 @@
 #ifndef Figura.h
 #define Figura.h
 
+#define N_TIPUSFIGURES 7
 #define MAX_LLARGADA 4
 #define MAX_ALCADA 4
 
@@ -41,10 +42,11 @@ public:
 	Figura() : m_tipus(NO_FIGURA), m_color(NO_COLOR), m_llargada(0), m_alcada(0), m_fila(0), m_columna(0), m_gir(0){}
 	Figura(TipusFigura tipus, ColorFigura color, int llargada, int alcada, int fila, inc columna, int gir);
 
-	void desplacamentLateral();
+	void desplacamentLateral(int desplacament);
 	void desplacamentAbaix();
 	void girar(DireccioGir direccio);
 	void recuperaFormaActual();
+	void transposarMatriu();
 
 	TipusFigura getTipus() const { return m_tipus; }
 	ColorFigura getColor() const { return m_color; }
@@ -54,15 +56,17 @@ public:
 	int getColumna() const { return m_columna; }
 	int getGir() const { return m_gir; }
 
+
 private:
 	TipusFigura m_tipus;
 	ColorFigura m_color;
-	int m_posicioActual[MAX_LLARGADA][MAX_ALCADA]; //matriu 4*4 que ens diu la posicio de la nostre figura
+	int m_posicioActual[MAX_ALCADA][MAX_LLARGADA]; //matriu 4*4 que ens diu la posicio de la nostre figura
 	int m_llargada;
 	int m_alcada;
 	int m_fila;
 	int m_columna;
 	int m_gir; //pot contenir un num de 0 a 3 i ens indica els girs que ha fet la figura
+
 };
 
 Figura::Figura(TipusFigura tipus, ColorFigura color, int llargada, int alcada, int fila, int columna, int gir)
@@ -75,9 +79,9 @@ Figura::Figura(TipusFigura tipus, ColorFigura color, int llargada, int alcada, i
 	m_columna = columna;
 	m_gir = gir;
 
-	for (int i = 0; i < MAX_LLARGADA; i++)
+	for (int i = 0; i < MAX_ALCADA; i++)
 	{
-		for (int j = 0; j < MAX_ALCADA; j++)     //inicialitza la matriu de la figura a 0 en totes les posicions (4*4)
+		for (int j = 0; j < MAX_LLARGADA; j++)     //inicialitza la matriu de la figura a 0 en totes les posicions (4*4)
 		{
 			m_posicioActual[i][j] = 0;
 		}
