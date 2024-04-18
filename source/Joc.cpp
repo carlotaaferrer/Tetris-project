@@ -17,7 +17,7 @@ void inicialitza(const string& nomFitxer)
 		m_figuraBaixant.inicialitza(TipusFigura(tipus), fila, columna);
 		for (int i = 0; i < gir; i++)
 		{
-			m_figuraBaixant.girar(DireccioGir GIR_HORARI);
+			m_figuraBaixant.girar(GIR_HORARI);
 
 		}
 		//no entec com inicialitzar el color. Per on t'el pasen??
@@ -28,12 +28,35 @@ void inicialitza(const string& nomFitxer)
 
 bool giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un valor del 0 al 3
 {
+	m_figuraBaixant.girar(direccio);
+	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
 
-}
+	if (xoquen = true)
+	{
+		if (direccio = GIR_HORARI)
+		{
+			direccio = GIR_ANTI_HORARI;
+		}
+		else
+		{
+			direccio = GIR_HORARI;
+		}
+		m_figuraBaixant.girar(direccio);
+	}
+	return !xoquen; //sempre retornem que no xoquen perque l'objectiu d'aquesta funcio es arreglar el xoc entre dues figures perque no passi
+}	
 
-bool mouFigura(int dirX)
+bool mouFigura(int desplacament)
 {
+	m_figuraBaixant.desplacamentLateral(desplacament);
+	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
 
+	if (xoquen = true)
+	{
+		//no se com solucionar aixo ni que possar
+	}
+
+	return !xoquen; //retorna sempre !xoquen ja que l'objectiu de la funcio es arreglar un joc si al moure xoquen
 }
 
 int baixaFigura()

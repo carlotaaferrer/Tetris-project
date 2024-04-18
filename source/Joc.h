@@ -18,7 +18,7 @@ public:
 
 	void inicialitza(const string& nomFitxer);
 	bool giraFigura(DireccioGir direccio);
-	bool mouFigura(int dirX);
+	bool mouFigura(int desplacament);
 	int baixaFigura();
 	void escriuTauler(const string& nomFitxer);
 
