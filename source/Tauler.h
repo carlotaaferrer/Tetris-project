@@ -13,7 +13,7 @@ public:
 
 private:
 	int m_casellesLliures[MAX_FILES][MAX_COLUMNES];
-	ColorFigura m_tauler[MAX_FILES + 2][MAX_COLUMNES + 1];
+	ColorFigura m_tauler[MAX_FILES + 1][MAX_COLUMNES + 2];
 };
 
 #endif
