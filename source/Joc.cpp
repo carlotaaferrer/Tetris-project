@@ -64,7 +64,7 @@ int Joc::baixaFigura()
 	int nFiles = 0;
 	m_figuraBaixant.desplacamentAbaix();
 
-	if (m_tauler.xocaFigura(m_figuraBaixant))
+	if (m_tauler.xocFigura(m_figuraBaixant))
 	{
 		// no se que fer si xoquen les figures
 
@@ -86,7 +86,7 @@ void Joc::escriuTauler(const string& nomFitxer)
 		{
 			for (int j = 0; j < MAX_COLUMNES; j++)
 			{
-				fitxer << tauler[i][j] << " ";
+				fitxer << m_tauler[i][j] << " ";
 
 			}
 			fitxer << endl;
