@@ -56,6 +56,7 @@ public:
 	void desplacamentLateral(int desplacament);
 	void desplacamentAbaix();
 	void girar(DireccioGir direccio);
+	void pujar();
 	
 
 	TipusFigura getTipus() const { return m_tipus; }

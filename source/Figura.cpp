@@ -118,6 +118,11 @@ void Figura::desplacamentAbaix()
 	m_fila += 1;
 }
 
+void Figura::pujar()
+{
+	m_fila -= 1;
+}
+
 void Figura::girar(DireccioGir direccio)
 {
 	transposarMatriu();
