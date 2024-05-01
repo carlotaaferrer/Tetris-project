@@ -81,6 +81,8 @@ private:
 	void recuperaForma();
 	void inicialitzaForma(TipusFigura tipus);
 	void transposarMatriu();
+	void invertirColumnes();
+	void invertirFiles();
 };
 
 

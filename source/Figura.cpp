@@ -15,7 +15,75 @@ void Figura::inicialitzaForma(TipusFigura tipus)
 {
 	switch (tipus)
 	{
-		case FIGURA
+	case FIGURA_O:
+		m_llargada = 2;
+		m_alcada = 2;
+		m_posicioActual[0][0] = 1;
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_color = COLOR_GROC;
+		break;
+	case FIGURA_I:
+		m_llargada = 4;
+		m_alcada = 4;
+		recuperaForma();
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_posicioActual[1][3] = 1;
+		m_color = COLOR_BLAUCEL;
+		break;
+	case FIGURA_T:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_MAGENTA;
+		break;
+	case FIGURA_L:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][2] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_TARONJA;
+		break;
+	case FIGURA_J:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][0] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_BLAUFOSC;
+		break;
+	case FIGURA_Z:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][0] = 1;
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_VERMELL;
+		break;
+	case FIGURA_S:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[0][2] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_color = COLOR_VERD;
+		break;
 	}
 
 }
@@ -29,7 +97,7 @@ void Figura::inicialitzaFigura(TipusFigura tipus, int fila, int columna)
 	inicialitzaForma(tipus);
 }
 
-void Figura::getPosicioActual(int posicio[MAX_ALCADA][MAX_LLARGADA])
+void Figura::getPosicioActual(int posicio[MAX_ALCADA][MAX_LLARGADA]) const
 {
 	for (int i = 0; i < MAX_ALCADA; i++)
 	{
@@ -56,12 +124,12 @@ void Figura::girar(DireccioGir direccio)
 
 	if (direccio == GIR_HORARI)
 	{
-		invertirMatriuDreta();
+		invertirColumnes();
 	}
 
 	else
 	{
-		invertirMatriuEsquerra();
+		invertirFiles();
 
 	}
 
@@ -82,4 +150,16 @@ void Figura::transposarMatriu()
 			m_posicioActual[j][i] = aux;
 		}
 	}
+}
+
+void Figura::invertirColumnes()
+{
+
+
+}
+
+void Figura::invertirFiles()
+{
+
+
 }
