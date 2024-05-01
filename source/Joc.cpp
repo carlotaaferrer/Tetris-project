@@ -53,7 +53,7 @@ bool Joc::mouFigura(int desplacament)
 
 	if (xoquen = true)
 	{
-		//no se com solucionar aixo ni que possar
+		m_figuraBaixant.desplacamentLateral(-desplacament);
 	}
 
 	return !xoquen; //retorna sempre !xoquen ja que l'objectiu de la funcio es arreglar un joc si al moure xoquen
@@ -66,7 +66,9 @@ int Joc::baixaFigura()
 
 	if (m_tauler.xocFigura(m_figuraBaixant))
 	{
-		// no se que fer si xoquen les figures
+		m_figuraBaixant.pujar();
+
+		// nFiles=???
 
 	}
 	return nFiles;
