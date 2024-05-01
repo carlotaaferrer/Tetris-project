@@ -3,7 +3,7 @@
 
 using namespace std;
 
-bool xocFigura(const Figura& figura)
+bool Tauler::xocFigura(const Figura& figura)
 {
     bool xocFigura = false;
     int mascara[MAX_ALCADA][MAX_AMPLADA];
@@ -32,12 +32,12 @@ bool xocFigura(const Figura& figura)
     return xocFigura;
 }
 
-int colocaFigura(const Figura& figura)
+int Tauler::colocaFigura(const Figura& figura)
 {
 
 }
 
-void eliminaFila(int fila)
+void Tauler::eliminaFila(int fila)
 {
     if (fila > 0)
     {
