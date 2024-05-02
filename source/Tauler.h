@@ -16,7 +16,7 @@ public:
 
 private:
 	int m_casellesLliures[MAX_FILES]; //guarda les caselles lliures
-	ColorFigura m_tauler[MAX_FILES + 1][MAX_COLUMNES + 2]; //matriu que guarda el numeros amb el color que li pertany
+	ColorFigura m_tauler[MAX_FILES + 2][MAX_COLUMNES + 4]; //matriu que guarda el numeros amb el color que li pertany
 };
 
 #endif

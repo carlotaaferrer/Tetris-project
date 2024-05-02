@@ -93,6 +93,7 @@ void Tauler::eliminaFila(int fila)
             m_casellesLliures[i] = m_casellesLliures[i - 1];
         }
     }
+
     for (int i = 0; i < MAX_COLUMNES; i++)
     {
         m_tauler[0][i + 2] = COLOR_NEGRE;
