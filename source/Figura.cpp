@@ -177,7 +177,7 @@ void Figura::invertirColumnes()
 		for (int i = 0; i < m_alcada; i++) //canvi de columnes corresponents
 		{
 			invertida = m_posicioActual[i][firstColumn];
-			m_posicioActual[i][secndColumn] = m_posicioActual[i][secndColumn];
+			m_posicioActual[i][firstColumn] = m_posicioActual[i][secndColumn];
 			m_posicioActual[i][secndColumn] = invertida;
 		}
 	}
