@@ -1,5 +1,5 @@
-#ifndef Figura.h
-#define Figura.h
+#ifndef FIGURA_H
+#define FIGURA_H
 
 #define N_TIPUSFIGURES 7
 #define MAX_LLARGADA 4
@@ -39,8 +39,8 @@ typedef enum
 class Figura
 {
 public:
-	Figura() : m_tipus(NO_FIGURA), m_color(NO_COLOR), m_llargada(0), m_alcada(0), m_fila(0), m_columna(0), m_gir(0){}
-	Figura(TipusFigura tipus, ColorFigura color, int llargada, int alcada, int fila, inc columna, int gir) :
+	Figura() : m_tipus(NO_FIGURA), m_color(NO_COLOR), m_llargada(0), m_alcada(0), m_fila(0), m_columna(0), m_gir(0) {}
+	Figura(TipusFigura tipus, ColorFigura color, int llargada, int alcada, int fila, int columna, int gir) :
 		m_tipus(tipus), m_color(color), m_llargada(llargada), m_alcada(alcada), m_fila(fila), m_columna(columna), m_gir(gir)
 	{
 		for (int i = 0; i < MAX_ALCADA; i++)
@@ -57,7 +57,7 @@ public:
 	void desplacamentAbaix();
 	void girar(DireccioGir direccio);
 	void pujar();
-	
+
 
 	TipusFigura getTipus() const { return m_tipus; }
 	ColorFigura getColor() const { return m_color; }
