@@ -9,28 +9,28 @@ void Joc::inicialitza(const string& nomFitxer)
 	ifstream Fitxer;
 	Fitxer.open(nomFitxer);
 	int tipus, fila, columna, gir, color;
-	ColorFigura taulerInicial[MAX_FILES][MAX_COLUMNES];
+	ColorFigura taulerInicial[MAX_FILA][MAX_COL];
 
 	if (Fitxer.is_open())
 	{
-		fitxer >> tipus >> fila >> columna >> gir;
-		m_figuraBaixant.inicialitza(TipusFigura(tipus), fila, columna);
-		
+		Fitxer >> tipus >> fila >> columna >> gir;
+		m_figuraBaixant.inicialitzaFigura(TipusFigura(tipus), fila, columna);
+
 		for (int i = 0; i < gir; i++)
 		{
 			m_figuraBaixant.girar(GIR_HORARI);
 		}
-		
-		for (int i = 0; i < MAX_FILES; i++)
+
+		for (int i = 0; i < MAX_FILA; i++)
 		{
-			for (int j = 0; j < MAX_COLUMNES; j++)
+			for (int j = 0; j < MAX_COL; j++)
 			{
-				fitxer >> color;
+				Fitxer >> color;
 				taulerInicial[i][j] = ColorFigura(color); //assigna a les posicions del tauler el numero que pertany al color de la figura
 			}
 		}
-		
-		m_tauler.inicialitza(taulerInicial);
+
+		m_tauler.inicialitzaTauler(taulerInicial);
 		Fitxer.close();
 	}
 }
@@ -42,7 +42,7 @@ bool Joc::giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un 
 
 	if (xoquen = true)
 	{
-		if (direccio = GIR_HORARI)
+		if (direccio == GIR_HORARI)
 		{
 			direccio = GIR_ANTI_HORARI;
 		}
@@ -77,33 +77,29 @@ int Joc::baixaFigura()
 	{
 		m_figuraBaixant.pujar();
 		nFiles = m_tauler.colocaFigura(m_figuraBaixant);
-		//inicialitzar figura?
-
+		m_figuraBaixant.inicialitzaFigura(NO_FIGURA, -1, -1);
 	}
 	return nFiles;
-
 }
 
 void Joc::escriuTauler(const string& nomFitxer)
 {
 	ofstream fitxer;
 	fitxer.open(nomFitxer);
-
 	if (fitxer.is_open())
 	{
-		//falta
-
-		for (int i = 0; i < MAX_FILES; i++)
+		if (m_figuraBaixant.getTipus() != NO_FIGURA)
+			m_tauler.colocaFigura(m_figuraBaixant);
+		ColorFigura tauler[MAX_FILA][MAX_COL];
+		m_tauler.getValorsTauler(tauler);
+		for (int i = 0; i < MAX_FILA; i++)
 		{
-			for (int j = 0; j < MAX_COLUMNES; j++)
+			for (int j = 0; j < MAX_COL; j++)
 			{
-				fitxer << m_tauler[i][j] << " ";
-
+				fitxer << int(tauler[i][j]) << " ";
 			}
 			fitxer << endl;
 		}
 		fitxer.close();
 	}
-
-
 }

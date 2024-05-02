@@ -5,6 +5,8 @@
 #include "Figura.h"
 #include <string>
 
+using namespace std;
+
 class Joc
 {
 public:
@@ -14,10 +16,7 @@ public:
 	int getPuntuacio() const { return m_puntuacio; }
 	int getNivell() const { return m_nivell; }
 
-	void setPuntuacio(int& puntuacio) puntuacio = m_puntuacio{}
-		void setNivell(int& nivell) nivell = m_nivell{}
-
-	void inicialitza(const string & nomFitxer);
+	void inicialitza(const string& nomFitxer);
 	bool giraFigura(DireccioGir direccio);
 	bool mouFigura(int desplacament);
 	int baixaFigura();
