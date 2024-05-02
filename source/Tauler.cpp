@@ -5,28 +5,48 @@ using namespace std;
 
 Tauler::Tauler()
 {
-    for (int i = 0; i < MAX_FILES; i++)
+    for (int i = 0; i < MAX_FILA; i++)
     {
         m_tauler[i][0] = NO_COLOR;
         m_tauler[i][1] = NO_COLOR;
-        m_tauler[i][MAX_COLUMNES + 2] = NO_COLOR;
-        m_tauler[i][MAX_COLUMNES + 3] = NO_COLOR;
-        for (int j = 0; j < MAX_COLUMNES; j++)
+        m_tauler[i][MAX_COL + 2] = NO_COLOR;
+        m_tauler[i][MAX_COL + 3] = NO_COLOR;
+        for (int j = 0; j < MAX_COL; j++)
             m_tauler[i][j + 2] = COLOR_NEGRE;
     }
-    for (int j = 0; j < MAX_COLUMNES + 4; j++)
+    for (int j = 0; j < MAX_COL + 4; j++)
     {
-        m_tauler[MAX_FILES][j] = NO_COLOR;
-        m_tauler[MAX_FILES + 1][j] = NO_COLOR;
+        m_tauler[MAX_FILA][j] = NO_COLOR;
+        m_tauler[MAX_FILA + 1][j] = NO_COLOR;
     }
-    for (int i = 0; i < MAX_FILES; i++)
-        m_casellesLliures[i] = MAX_COLUMNES;
+    for (int i = 0; i < MAX_FILA; i++)
+        m_casellesLliures[i] = MAX_COL;
+}
+
+void Tauler::inicialitzaTauler(ColorFigura tauler[MAX_FILA][MAX_COL])
+{
+    for (int i = 0; i < MAX_FILA; i++)
+    {
+        m_casellesLliures[i] = MAX_COL;
+    }
+    for (int i = 0; i < MAX_FILA; i++)
+    {
+        for (int j = 0; j < MAX_COL; j++)
+        {
+            m_tauler[i][j + 2] = tauler[i][j];
+
+            if (tauler[i][j] != COLOR_NEGRE)
+            {
+                m_casellesLliures[i]--;
+            }
+        }
+    }
 }
 
 bool Tauler::xocFigura(const Figura& figura)
 {
     bool xocFigura = false;
-    int posicioActual[MAX_ALCADA][MAX_LLARGADA];
+    int posicioActual[MAX_ALCADA][MAX_AMPLADA];
     int filaPosicioActual = 0;
     int filaTauler = figura.getFila() - 1;
     int colPosicioActual = 0;
@@ -53,31 +73,33 @@ bool Tauler::xocFigura(const Figura& figura)
 
 int Tauler::colocaFigura(const Figura& figura)
 {
-    int posicioActual[MAX_ALCADA][MAX_LLARGADA];
-    int figuresColocades = 0;
-    int fila = figura.getFila();
-    int columna = figura.getColumna();
-    figura.getPosicioActual(posicioActual);
+    int posicioActual[MAX_ALCADA][MAX_AMPLADA];
+    int filesColocades = 0;
 
+    ColorFigura color = figura.getColor();
+    figura.getPosicioActual(posicioActual);
+    int filaTauler = figura.getFila() - 1;
     for (int filaPosicioActual = 0; filaPosicioActual < figura.getAlcada(); filaPosicioActual++)
     {
-        for (int columnaPosicioActual = 0; columnaPosicioActual < figura.getLlargada(); columnaPosicioActual++)
+        int colTauler = figura.getColumna() + 1;
+        for (int colPosicioActual = 0; colPosicioActual < figura.getLlargada(); colPosicioActual++)
         {
-            if (posicioActual[filaPosicioActual][columnaPosicioActual])
+            if (posicioActual[filaPosicioActual][colPosicioActual] > 0)
             {
-                m_tauler[figura.getFila()][figura.getColumna()]; //S'ha de ficar -1 o +1??
-                m_casellesLliures[figura.getFila()]--;
-                if (m_casellesLliures[figura.getFila()] == 0)
+                m_tauler[filaTauler][colTauler] = color;
+                m_casellesLliures[filaTauler]--;
+
+                if (m_casellesLliures[filaTauler] == 0)
                 {
-                    figuresColocades++;
-                    eliminaFila(figura.getFila());
+                    filesColocades++;
+                    eliminaFila(filaTauler);
                 }
             }
-            fila++;
+            colTauler++;
         }
-        columna++;
+        filaTauler++;
     }
-    return figuresColocades;
+    return filesColocades;
 }
 
 void Tauler::eliminaFila(int fila)
@@ -86,7 +108,7 @@ void Tauler::eliminaFila(int fila)
     {
         for (int i = fila; i > 0; i--)
         {
-            for (int j = 0; j < MAX_COLUMNES; j++)
+            for (int j = 0; j < MAX_COL; j++)
             {
                 m_tauler[i][j + 2] = m_tauler[i - 1][j + 2];
             }
@@ -94,9 +116,20 @@ void Tauler::eliminaFila(int fila)
         }
     }
 
-    for (int i = 0; i < MAX_COLUMNES; i++)
+    for (int i = 0; i < MAX_COL; i++)
     {
         m_tauler[0][i + 2] = COLOR_NEGRE;
     }
-    m_casellesLliures[0] = MAX_COLUMNES;
+    m_casellesLliures[0] = MAX_COL;
+}
+
+void Tauler::getValorsTauler(ColorFigura tauler[MAX_FILA][MAX_COL])
+{
+    for (int i = 0; i < MAX_FILA; i++)
+    {
+        for (int j = 0; j < MAX_COL; j++)
+        {
+            tauler[i][j] = m_tauler[i][j + 2];
+        }
+    }
 }
