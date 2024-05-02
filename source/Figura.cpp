@@ -11,7 +11,7 @@ void Figura::recuperaForma()
 	}
 }
 
-void Figura::getPosicioActual(int posicioActual[MAX_ALCADA][MAX_LLARGADA]) const
+void Figura::getPosicioActual(int posicioActual[MAX_ALCADA][MAX_AMPLADA]) const
 {
 	for (int i = 0; i < m_alcada; i++)
 	{
