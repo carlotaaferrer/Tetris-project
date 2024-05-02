@@ -40,7 +40,7 @@ bool Joc::giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un 
 	m_figuraBaixant.girar(direccio);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
 
-	if (xoquen = true)
+	if (xoquen == true)
 	{
 		if (direccio == GIR_HORARI)
 		{
@@ -60,7 +60,7 @@ bool Joc::mouFigura(int desplacament)
 	m_figuraBaixant.desplacamentLateral(desplacament);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
 
-	if (xoquen = true)
+	if (xoquen == true)
 	{
 		m_figuraBaixant.desplacamentLateral(-desplacament);
 	}
