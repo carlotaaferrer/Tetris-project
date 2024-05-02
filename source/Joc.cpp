@@ -8,19 +8,28 @@ void Joc::inicialitza(const string& nomFitxer)
 {
 	ifstream Fitxer;
 	Fitxer.open(nomFitxer);
-	int tipus, fila, columna, gir;
+	int tipus, fila, columna, gir, color;
 	ColorFigura taulerInicial[MAX_FILES][MAX_COLUMNES];
 
 	if (Fitxer.is_open())
 	{
 		fitxer >> tipus >> fila >> columna >> gir;
 		m_figuraBaixant.inicialitza(TipusFigura(tipus), fila, columna);
+		
 		for (int i = 0; i < gir; i++)
 		{
 			m_figuraBaixant.girar(GIR_HORARI);
-
 		}
-		//no entec com inicialitzar el color. Per on t'el pasen??
+		
+		for (int i = 0; i < MAX_FILES; i++)
+		{
+			for (int j = 0; j < MAX_COLUMNES; j++)
+			{
+				fitxer >> color;
+				taulerInicial[i][j] = ColorFigura(color); //assigna a les posicions del tauler el numero que pertany al color de la figura
+			}
+		}
+		
 		m_tauler.inicialitza(taulerInicial);
 		Fitxer.close();
 	}
@@ -67,8 +76,8 @@ int Joc::baixaFigura()
 	if (m_tauler.xocFigura(m_figuraBaixant))
 	{
 		m_figuraBaixant.pujar();
-
-		// nFiles=???
+		nFiles = m_tauler.colocaFigura(m_figuraBaixant);
+		//inicialitzar figura?
 
 	}
 	return nFiles;
@@ -82,7 +91,7 @@ void Joc::escriuTauler(const string& nomFitxer)
 
 	if (fitxer.is_open())
 	{
-
+		//falta
 
 		for (int i = 0; i < MAX_FILES; i++)
 		{
