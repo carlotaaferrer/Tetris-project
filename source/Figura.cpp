@@ -130,15 +130,14 @@ void Figura::girar(DireccioGir direccio)
 	if (direccio == GIR_HORARI)
 	{
 		invertirColumnes();
+		m_gir = (m_gir + 1) % 4;
 	}
 
 	else
 	{
 		invertirFiles();
-
+		m_gir = (m_gir - 1) % 4;
 	}
-
-
 }
 
 
@@ -159,12 +158,58 @@ void Figura::transposarMatriu()
 
 void Figura::invertirColumnes()
 {
+	int columna1, columna2;
+	int aux;
 
+	if (m_llargada != 2)
+	{
+		if (m_llargada == 3)
+		{
+			columna1 = 0;
+			columna2 = 2;
 
+		}
+		else
+		{
+			columna1 = 1;
+			columna2 = 2;
+		}
+		
+		for (int i = 0; i < m_alcada; i++)
+		{
+			aux = m_posicioActual[i][columna1];
+			m_posicioActual[i][columna1] = m_posicioActual[i][columna2];
+			m_posicioActual[i][columna2] = aux;
+		}
+	}
 }
 
 void Figura::invertirFiles()
 {
+	int fila1, fila2;
+	int aux;
+
+	if (m_alcada != 2)
+	{
+		if (m_alcada == 3)
+		{
+			fila1 = 0;
+			fila2 = 2;
+		}
+		else
+		{
+			fila1 = 1;
+			fila2 = 2;
+		}
+		
+		for (int i = 0; i < m_llargada; i++)
+		{
+			aux = m_posicioActual[fila1][i];
+			m_posicioActual[fila1][i] = m_posicioActual[fila2][i];
+			m_posicioActual[fila2][i] = aux;
+		}
+
+	}
 
 
 }
