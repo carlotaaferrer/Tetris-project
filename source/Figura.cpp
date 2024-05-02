@@ -131,13 +131,19 @@ void Figura::girar(DireccioGir direccio) //transposar matriu + invertir files o 
 	if (direccio == GIR_HORARI)
 	{
 		invertirColumnes();
-		m_gir = (m_gir + 1) % 4; //m_gir ha de tenir valor entre 0 i 3
+		if (m_gir == 3)
+			m_gir = 0;
+		else
+			m_gir++;
 	}
 
 	else
 	{
 		invertirFiles();
-		m_gir = (m_gir - 1) % 4; //m_gir - 1 perque es gir antihorari
+		if (m_gir == 0)
+			m_gir = 3;
+		else
+			m_gir--;
 	}
 }
 
