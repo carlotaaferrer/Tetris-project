@@ -2,22 +2,21 @@
 #define TAULER_H
 #include "Figura.h"
 
-const int MAX_FILA = 8;
-const int MAX_COL = 8;
+#define MAX_FILES 8
+#define MAX_COLUMNES 8
 
 class Tauler
 {
 public:
-    Tauler();
-    void inicialitza(ColorFigura taulerInicial[MAX_FILA][MAX_COL]);
-    bool colisionaFigura(const Figura& figura);
-    int colocaFigura(const Figura& figura);
-    void dibuixaFigura(const Figura& figura);
-    void getValorsTauler(ColorFigura tauler[MAX_FILA][MAX_COL]);
-private:
-    ColorFigura m_tauler[MAX_FILA + 2][MAX_COL + 4];
-    int m_lliures[MAX_FILA];
+	bool xocFigura(const Figura& figura); //la figura xoca o bé amb una cantonada del tauler o be amb una altre figura
+	int colocaFigura(const Figura& figura); //coloca la figura a la seva posicio final
+	void eliminaFila(int fila);	//elimina una fila després de que una figura hagi completat una fila
 
-    void baixaFila(int fila);
+	Tauler();
+
+private:
+	int m_casellesLliures[MAX_FILES]; //guarda les caselles lliures
+	ColorFigura m_tauler[MAX_FILES + 1][MAX_COLUMNES + 2]; //matriu que guarda el numeros amb el color que li pertany
 };
+
 #endif
