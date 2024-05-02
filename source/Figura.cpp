@@ -130,13 +130,13 @@ void Figura::girar(DireccioGir direccio)
 	if (direccio == GIR_HORARI)
 	{
 		invertirColumnes();
-		m_gir = (m_gir + 1) % 4;
+		m_gir = (m_gir + 1) % 4; //m_gir ha de tenir valor entre 0 i 3
 	}
 
 	else
 	{
 		invertirFiles();
-		m_gir = (m_gir - 1) % 4;
+		m_gir = (m_gir - 1) % 4; //m_gir - 1 perque es gir antihorari
 	}
 }
 
@@ -161,7 +161,7 @@ void Figura::invertirColumnes()
 	int columna1, columna2;
 	int aux;
 
-	if (m_llargada != 2)
+	if (m_llargada != 2) //nomes el quadrat, no cal invertir
 	{
 		if (m_llargada == 3)
 		{
@@ -169,13 +169,13 @@ void Figura::invertirColumnes()
 			columna2 = 2;
 
 		}
-		else
+		else // llargada=4
 		{
 			columna1 = 1;
 			columna2 = 2;
 		}
 		
-		for (int i = 0; i < m_alcada; i++)
+		for (int i = 0; i < m_alcada; i++) //canvi de columnes corresponents
 		{
 			aux = m_posicioActual[i][columna1];
 			m_posicioActual[i][columna1] = m_posicioActual[i][columna2];
@@ -189,20 +189,20 @@ void Figura::invertirFiles()
 	int fila1, fila2;
 	int aux;
 
-	if (m_alcada != 2)
+	if (m_alcada != 2) //quadrat
 	{
 		if (m_alcada == 3)
 		{
 			fila1 = 0;
 			fila2 = 2;
 		}
-		else
+		else // alcada=4
 		{
 			fila1 = 1;
 			fila2 = 2;
 		}
 		
-		for (int i = 0; i < m_llargada; i++)
+		for (int i = 0; i < m_llargada; i++) //canvi de files corresponents
 		{
 			aux = m_posicioActual[fila1][i];
 			m_posicioActual[fila1][i] = m_posicioActual[fila2][i];
