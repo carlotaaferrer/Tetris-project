@@ -196,7 +196,7 @@ void Figura::invertirFiles()
 		}
 		else // alcada=4
 		{
-			segona = 1;
+			primera = 1;
 			segona = 2;
 		}
 
