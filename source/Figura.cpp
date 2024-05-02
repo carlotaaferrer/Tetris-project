@@ -11,6 +11,18 @@ void Figura::recuperaForma()
 	}
 }
 
+void Figura::getPosicioActual(int posicioActual[MAX_ALCADA][MAX_LLARGADA]) const
+{
+	for (int i = 0; i < m_alcada; i++)
+	{
+		for (int j = 0; j < m_llargada; j++)
+		{
+			posicioActual[i][j] = m_posicioActual[i][j];
+		}
+	}
+
+}
+
 void Figura::inicialitzaForma(TipusFigura tipus)
 {
 	switch (tipus)
@@ -132,70 +144,67 @@ void Figura::girar(DireccioGir direccio) //transposar matriu + invertir files o 
 
 void Figura::transposarMatriu()
 {
-	int aux;
+	int trasposada;
 
 	for (int i = 1; i < m_alcada; i++)
 	{
 		for (int j = 0; j < i; j++)
 		{
-			aux = m_posicioActual[i][j];
+			trasposada = m_posicioActual[i][j];
 			m_posicioActual[i][j] = m_posicioActual[j][i];
-			m_posicioActual[j][i] = aux;
+			m_posicioActual[j][i] = trasposada;
 		}
 	}
 }
 
 void Figura::invertirColumnes()
 {
-	int columna1, columna2;
-	int aux;
+	int firstColumn, secndColumn, invertida;
 
 	if (m_llargada != 2) //nomes el quadrat, no cal invertir
 	{
 		if (m_llargada == 3)
 		{
-			columna1 = 0;
-			columna2 = 2;
-
+			firstColumn = 0;
+			secndColumn = 2;
 		}
 		else // llargada=4
 		{
-			columna1 = 1;
-			columna2 = 2;
+			firstColumn = 1;
+			secndColumn = 2;
 		}
-		
+
 		for (int i = 0; i < m_alcada; i++) //canvi de columnes corresponents
 		{
-			aux = m_posicioActual[i][columna1];
-			m_posicioActual[i][columna1] = m_posicioActual[i][columna2];
-			m_posicioActual[i][columna2] = aux;
+			invertida = m_posicioActual[i][firstColumn];
+			m_posicioActual[i][secndColumn] = m_posicioActual[i][secndColumn];
+			m_posicioActual[i][secndColumn] = invertida;
 		}
 	}
 }
 
 void Figura::invertirFiles()
 {
-	int fila1, fila2;
-	int aux;
+	int primera, segona, invertida;
 
 	if (m_alcada != 2) //quadrat
 	{
 		if (m_alcada == 3)
 		{
-			fila1 = 0;
-			fila2 = 2;
+			primera = 0;
+			segona = 2;
 		}
 		else // alcada=4
 		{
-			fila1 = 1;
-			fila2 = 2;
+			segona = 1;
+			segona = 2;
 		}
-		
+
 		for (int i = 0; i < m_llargada; i++) //canvi de files corresponents
 		{
-			aux = m_posicioActual[fila1][i];
-			m_posicioActual[fila1][i] = m_posicioActual[fila2][i];
-			m_posicioActual[fila2][i] = aux;
+			invertida = m_posicioActual[primera][i];
+			m_posicioActual[primera][i] = m_posicioActual[segona][i];
+			m_posicioActual[segona][i] = invertida;
 		}
 
 	}
