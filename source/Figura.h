@@ -66,8 +66,6 @@ public:
 	int getFila() const { return m_fila; }
 	int getColumna() const { return m_columna; }
 	int getGir() const { return m_gir; }
-	void getPosicioActual(int posicio[MAX_ALCADA][MAX_LLARGADA]) const;
-
 
 private:
 	TipusFigura m_tipus;

@@ -91,21 +91,10 @@ void Figura::inicialitzaForma(TipusFigura tipus)
 void Figura::inicialitzaFigura(TipusFigura tipus, int fila, int columna)
 {
 	m_tipus = tipus;
+	m_gir = 0;
 	m_fila = fila;
 	m_columna = columna;
-	m_gir = 0;
 	inicialitzaForma(tipus);
-}
-
-void Figura::getPosicioActual(int posicio[MAX_ALCADA][MAX_LLARGADA]) const
-{
-	for (int i = 0; i < MAX_ALCADA; i++)
-	{
-		for (int j = 0; j < MAX_LLARGADA; i++)
-		{
-			posicio[i][j] = m_posicioActual[i][j];
-		}
-	}
 }
 
 void Figura::desplacamentLateral(int desplacament)
@@ -123,7 +112,7 @@ void Figura::pujar()
 	m_fila -= 1;
 }
 
-void Figura::girar(DireccioGir direccio)
+void Figura::girar(DireccioGir direccio) //transposar matriu + invertir files o invertir columnes
 {
 	transposarMatriu();
 
@@ -210,6 +199,5 @@ void Figura::invertirFiles()
 		}
 
 	}
-
 
 }
