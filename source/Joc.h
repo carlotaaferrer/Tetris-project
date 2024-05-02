@@ -3,20 +3,21 @@
 
 #include "Tauler.h"
 #include "Figura.h"
+#include <string>
 
 class Joc
 {
 public:
 
 	Tauler getTauler() const { return m_tauler; }
-	Figura getFigura() const { return m_figura; }
+	Figura getFiguraBaixant() const { return m_figuraBaixant; }
 	int getPuntuacio() const { return m_puntuacio; }
 	int getNivell() const { return m_nivell; }
 
-	void setPuntuacio(int& puntuacio) puntuacio = m_puntuacio {}
-	void setNivell(int& nivell) nivell = m_nivell {}
+	void setPuntuacio(int& puntuacio) puntuacio = m_puntuacio{}
+		void setNivell(int& nivell) nivell = m_nivell{}
 
-	void inicialitza(const string& nomFitxer);
+	void inicialitza(const string & nomFitxer);
 	bool giraFigura(DireccioGir direccio);
 	bool mouFigura(int desplacament);
 	int baixaFigura();

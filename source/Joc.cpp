@@ -44,7 +44,7 @@ bool Joc::giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un 
 		m_figuraBaixant.girar(direccio);
 	}
 	return !xoquen; //sempre retornem que no xoquen perque l'objectiu d'aquesta funcio es arreglar el xoc entre dues figures perque no passi
-}	
+}
 
 bool Joc::mouFigura(int desplacament)
 {
@@ -78,7 +78,7 @@ int Joc::baixaFigura()
 void Joc::escriuTauler(const string& nomFitxer)
 {
 	ofstream fitxer;
-	fitxer.open(nomfitxer);
+	fitxer.open(nomFitxer);
 
 	if (fitxer.is_open())
 	{
