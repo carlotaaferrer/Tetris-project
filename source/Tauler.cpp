@@ -43,62 +43,74 @@ void Tauler::inicialitzaTauler(ColorFigura tauler[MAX_FILA][MAX_COL])
     }
 }
 
-bool Tauler::xocFigura(const Figura& figura) {
+bool Tauler::xocFigura(const Figura& figura) 
+{
     int posicioActual[MAX_ALCADA][MAX_AMPLADA];
     figura.getPosicioActual(posicioActual);
 
-    for (int i = 0; i < figura.getAlcada(); ++i) {
-        for (int j = 0; j < figura.getLlargada(); ++j) {
-            if (posicioActual[i][j] != 0) { // Si la celda de la figura no está vacía
+    for (int i = 0; i < figura.getAlcada(); ++i) 
+    {
+        for (int j = 0; j < figura.getLlargada(); ++j) 
+        {
+            if (posicioActual[i][j] != 0) 
+            {
                 int filaTauler = figura.getFila() + i - 1;
                 int colTauler = figura.getColumna() + j + 1;
 
-                if (m_tauler[filaTauler][colTauler] != COLOR_NEGRE) {
-                    return true; // Si la celda del tablero no está vacía, hay colisión
+                if (m_tauler[filaTauler][colTauler] != COLOR_NEGRE) 
+                {
+                    return true;
                 }
             }
         }
     }
-
     return false;
 }
 
-int Tauler::colocaFigura(const Figura& figura) {
+int Tauler::colocaFigura(const Figura& figura) 
+{
     int posicioActual[MAX_ALCADA][MAX_AMPLADA];
-    figura.getPosicioActual(posicioActual);
-
-    ColorFigura color = figura.getColor();
     int filesCompletades = 0;
 
-    for (int i = 0; i < figura.getAlcada(); ++i) {
-        for (int j = 0; j < figura.getLlargada(); ++j) {
-            if (posicioActual[i][j] != 0) { // Si la celda de la figura no está vacía
+    figura.getPosicioActual(posicioActual);
+    ColorFigura color = figura.getColor();
+
+    for (int i = 0; i < figura.getAlcada(); ++i) 
+    {
+        for (int j = 0; j < figura.getLlargada(); ++j) 
+        {
+            if (posicioActual[i][j] != 0) 
+            { 
                 int filaTauler = figura.getFila() + i - 1;
                 int colTauler = figura.getColumna() + j + 1;
 
                 m_tauler[filaTauler][colTauler] = color;
                 m_casellesLliures[filaTauler]--;
 
-                if (m_casellesLliures[filaTauler] == 0) { // Si la fila se ha completado
+                if (m_casellesLliures[filaTauler] == 0) 
+                { 
                     filesCompletades++;
                     eliminaFila(filaTauler);
                 }
             }
         }
     }
-
     return filesCompletades;
 }
 
-void Tauler::eliminaFila(int fila) {
-    for (int i = fila; i > 0; --i) {
-        for (int j = 2; j < MAX_COL + 2; ++j) {
+void Tauler::eliminaFila(int fila) 
+{
+    for (int i = fila; i > 0; --i) 
+    {
+        for (int j = 2; j < MAX_COL + 2; ++j) 
+        {
             m_tauler[i][j] = m_tauler[i - 1][j];
         }
         m_casellesLliures[i] = m_casellesLliures[i - 1];
     }
 
-    for (int j = 2; j < MAX_COL + 2; ++j) {
+    for (int j = 2; j < MAX_COL + 2; ++j) 
+    {
         m_tauler[0][j] = COLOR_NEGRE;
     }
     m_casellesLliures[0] = MAX_COL;
