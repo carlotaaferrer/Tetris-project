@@ -212,7 +212,5 @@ void Figura::invertirFiles()
 			m_posicioActual[primera][i] = m_posicioActual[segona][i];
 			m_posicioActual[segona][i] = invertida;
 		}
-
 	}
-
 }
