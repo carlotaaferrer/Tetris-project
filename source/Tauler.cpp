@@ -14,7 +14,7 @@ Tauler::Tauler()
         for (int j = 0; j < MAX_COL; j++)
             m_tauler[i][j + 2] = COLOR_NEGRE;
     }
-    for (int j = 0; j < MAX_COL + 4; j++)
+    for (int j = 0; j < MAX_COL + 4; j++) 
     {
         m_tauler[MAX_FILA][j] = NO_COLOR;
         m_tauler[MAX_FILA + 1][j] = NO_COLOR;
