@@ -6,7 +6,7 @@ using namespace std;
 Tauler::Tauler()
 {
     for (int i = 0; i < MAX_FILA; i++)
-    {
+    { 
         m_tauler[i][0] = NO_COLOR; 
         m_tauler[i][1] = NO_COLOR;
         m_tauler[i][MAX_COL + 2] = NO_COLOR;
