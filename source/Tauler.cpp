@@ -81,8 +81,8 @@ int Tauler::colocaFigura(const Figura& figura)
         {
             if (posicioActual[i][j] != 0) 
             { 
-                int filaTauler = figura.getFila() + i - 1;
-                int colTauler = figura.getColumna() + j + 1;
+                int filaTauler = figura.getFila() + i - 1;  //es resta -1 perque hem de tenir en compte les vores del tauler
+                int colTauler = figura.getColumna() + j + 1;  //es suma +1 perque hem de tenir en compte les vores (en aquest cas son columnes) del tauler (vam fer marges de 2)
 
                 m_tauler[filaTauler][colTauler] = color;
                 m_casellesLliures[filaTauler]--;
@@ -100,7 +100,7 @@ int Tauler::colocaFigura(const Figura& figura)
 
 void Tauler::eliminaFila(int fila) 
 {
-    for (int i = fila; i > 0; --i) 
+    for (int i = fila; i > 0; i--) 
     {
         for (int j = 2; j < MAX_COL + 2; ++j) 
         {

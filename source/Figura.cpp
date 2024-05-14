@@ -39,7 +39,7 @@ void Figura::inicialitzaForma(TipusFigura tipus)
 	case FIGURA_I:
 		m_llargada = 4;
 		m_alcada = 4;
-		recuperaForma();
+		recuperaForma(); //inicialitza la matriu amb 0 abans d'asignar nous valors
 		m_posicioActual[1][0] = 1;
 		m_posicioActual[1][1] = 1;
 		m_posicioActual[1][2] = 1;
@@ -132,9 +132,13 @@ void Figura::girar(DireccioGir direccio) //transposar matriu + invertir files o 
 	{
 		invertirColumnes();
 		if (m_gir == 3)
+		{
 			m_gir = 0;
+		}
 		else
+		{
 			m_gir++;
+		}
 	}
 
 	else

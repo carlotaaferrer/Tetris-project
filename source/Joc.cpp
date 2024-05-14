@@ -35,7 +35,7 @@ void Joc::inicialitza(const string& nomFitxer)
 	}
 }
 
-bool Joc::giraFigura(DireccioGir direccio) //el parametre direccio ha de ser un valor del 0 al 3
+bool Joc::giraFigura(DireccioGir direccio)
 {
 	m_figuraBaixant.girar(direccio);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
@@ -89,9 +89,13 @@ void Joc::escriuTauler(const string& nomFitxer)
 	if (fitxer.is_open())
 	{
 		if (m_figuraBaixant.getTipus() != NO_FIGURA)
+		{
 			m_tauler.colocaFigura(m_figuraBaixant);
+		}
+
 		ColorFigura tauler[MAX_FILA][MAX_COL];
 		m_tauler.getValorsTauler(tauler);
+
 		for (int i = 0; i < MAX_FILA; i++)
 		{
 			for (int j = 0; j < MAX_COL; j++)
