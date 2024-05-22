@@ -29,7 +29,8 @@ void Partida::actualitza(double deltaTime)
     //          (GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false)
 
 
-
+    GraphicManager::getInstance()->drawSprite(GRAFIC_FONS, 0, 0, false);
+    GraphicManager::getInstance()->drawSprite(GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false);
     
 
     //TODO 1.3: Dibuixar a pantalla el gràfic amb el tauler i un quadrat groc a la posició (2,3) del tauler
