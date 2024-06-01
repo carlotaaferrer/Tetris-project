@@ -1,0 +1,22 @@
+﻿  debug.cpp
+  image_png.cpp
+  keyboard.cpp
+  mouse.cpp
+  NFont.cpp
+  SDL_FontCache.cpp
+  sound.cpp
+C:\Users\Eric\Documents\Universitat\Primer_Any\MP\Tetris-project\intro_llibreria_grafica\intro_llibreria_grafica_estudiants\0. C++ Code\Graphic Lib\NFont\SDL_FontCache.cpp(205,25): warning C4309: '=': truncamiento de valor constante
+C:\Users\Eric\Documents\Universitat\Primer_Any\MP\Tetris-project\intro_llibreria_grafica\intro_llibreria_grafica_estudiants\0. C++ Code\Graphic Lib\NFont\SDL_FontCache.cpp(216,25): warning C4309: '=': truncamiento de valor constante
+  sprites.cpp
+  stb_vorbis.cpp
+  video.cpp
+  Figura.cpp
+  Joc.cpp
+  Partida.cpp
+  GraphicManager.cpp
+C:\Users\Eric\Documents\Universitat\Primer_Any\MP\Tetris-project\intro_llibreria_grafica\intro_llibreria_grafica_estudiants\0. C++ Code\Logic Game\GraphicManager.cpp(35,37): warning C4244: 'argumento': conversión de 'float' a 'int'; posible pérdida de datos
+C:\Users\Eric\Documents\Universitat\Primer_Any\MP\Tetris-project\intro_llibreria_grafica\intro_llibreria_grafica_estudiants\0. C++ Code\Logic Game\GraphicManager.cpp(35,31): warning C4244: 'argumento': conversión de 'float' a 'int'; posible pérdida de datos
+  main.cpp
+  Tauler.cpp
+  Generando código...
+  MP_Practica.vcxproj -> C:\Users\Eric\Documents\Universitat\Primer_Any\MP\Tetris-project\intro_llibreria_grafica\intro_llibreria_grafica_estudiants\2. Platforms\0. Windows Desktop\Program\MP_Practica.exe
