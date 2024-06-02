@@ -30,3 +30,13 @@
 *.exe
 *.out
 *.app
+
+# Unknown
+*.tlog
+*.idb
+*.vsidx
+*.suo
+*.db
+*.json
+*.ipch
+*.pdb
