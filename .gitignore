@@ -30,3 +30,11 @@
 *.exe
 *.out
 *.app
+
+# Unknown
+*.log
+*.tlog
+*.ilk
+*.idb
+*.pdb
+.vs
