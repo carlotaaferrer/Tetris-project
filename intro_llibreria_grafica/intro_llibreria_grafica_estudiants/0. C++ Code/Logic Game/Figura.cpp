@@ -1,4 +1,51 @@
 #include "Figura.h"
+#include "GraphicManager.h"
+
+void Figura::dibuixaFigura()
+{
+	for (int i = 0; i < m_alcada; i++)
+	{
+		for (int j = 0; j < m_llargada; j++)
+		{
+			if (m_posicioActual[i][j] != 0)
+			{
+				GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_color + 1), POS_X_TAULER + (m_alcada + j) * MIDA_QUADRAT, POS_Y_TAULER + (m_llargada + i - 1) * MIDA_QUADRAT, false);
+			}
+		}
+	}
+}
+
+void Figura::dibuixBloc(ColorFigura color, int posX, int posY)
+{
+	IMAGE_NAME grafic;
+
+	switch (color)
+	{
+	case COLOR_GROC:
+		grafic = GRAFIC_QUADRAT_GROC;
+		break;
+	case COLOR_BLAUCEL:
+		grafic = GRAFIC_QUADRAT_BLAUCEL;
+		break;
+	case COLOR_MAGENTA:
+		grafic = GRAFIC_QUADRAT_MAGENTA;
+		break;
+	case COLOR_TARONJA:
+		grafic = GRAFIC_QUADRAT_TARONJA;
+		break;
+	case COLOR_BLAUFOSC:
+		grafic = GRAFIC_QUADRAT_BLAUFOSC;
+		break;
+	case COLOR_VERMELL:
+		grafic = GRAFIC_QUADRAT_VERMELL;
+		break;
+	case COLOR_VERD:
+		grafic = GRAFIC_QUADRAT_VERD;
+		break;
+	}
+
+	GraphicManager::getInstance()->drawSprite(grafic, posX, posY, false);
+}
 
 void Figura::recuperaForma()
 {

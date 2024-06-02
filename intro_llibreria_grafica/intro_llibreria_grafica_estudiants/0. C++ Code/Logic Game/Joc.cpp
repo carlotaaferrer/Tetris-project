@@ -4,6 +4,24 @@
 
 using namespace std;
 
+Figura Joc::apareixFigura()
+{
+	srand(rand() ^ time(NULL));
+	int figuraGenerada = rand() % N_TIPUS_FIGURES + 1;
+	int fila = 1, columna = N_COL_TAULER / 2;
+
+	Figura apareixFigura;
+	apareixFigura.inicialitzaFigura(TipusFigura(figuraGenerada), fila, columna);
+
+	return apareixFigura;
+}
+
+void Joc::dibuixaPartida()
+{
+	m_tauler.dibuixaTauler();
+	m_figuraBaixant.dibuixaFigura();
+}
+
 void Joc::inicialitza(const string& nomFitxer)
 {
 	ifstream Fitxer;

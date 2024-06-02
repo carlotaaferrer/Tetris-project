@@ -5,8 +5,15 @@
 #include <string>
 #include "InfoJoc.h"
 #include "Figura.h"
+#include "Joc.h"
 
 using namespace std;
+
+typedef enum
+{
+    MODE_NORMAL,
+    MODE_TEST
+} ModeJoc;
 
 class Partida 
 {
@@ -14,13 +21,15 @@ public:
     Partida();
     
     void actualitza(double deltaTime);
+
 private:
     double m_temps;
-    // Atributs necessaris només pels exemples d'utilització de la llibreria. 
-    // S'hauran d'eliminar per la implementació del projecte
-    static const int MIDA = 4;
-    ColorFigura m_forma[MIDA][MIDA];
-    int m_fila, m_columna;
+    Joc m_joc;
+    ModeJoc m_mode;
+    int m_puntuacio;
+    int m_nivell;
+    double m_vel;
+    bool m_fiPartida;
 };
 
 #endif 

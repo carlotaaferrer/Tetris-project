@@ -11,6 +11,7 @@ public:
 	bool xocFigura(const Figura& figura); //la figura xoca o bé amb una cantonada del tauler o be amb una altre figura
 	int colocaFigura(const Figura& figura); //coloca la figura a la seva posicio final
 	void inicialitzaTauler(ColorFigura tauler[MAX_FILA][MAX_COL]);
+	void dibuixaTauler();
 
 	void getValorsTauler(ColorFigura tauler[MAX_FILA][MAX_COL]);
 

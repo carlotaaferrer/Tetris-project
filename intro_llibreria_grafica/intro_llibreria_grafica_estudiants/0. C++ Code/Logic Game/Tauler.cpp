@@ -1,7 +1,26 @@
 #include "Tauler.h"
+#include "GraphicManager.h"
 #include <iostream>
 
 using namespace std;
+
+void Tauler::dibuixaTauler()
+{
+    GraphicManager::getInstance()->drawSprite(GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false);
+
+    for (int i = 0; i < MAX_FILA; i++)
+    {
+        for (int j = 0; j < MAX_COL; j++)
+        {
+            if (m_tauler[i][j + 2] != COLOR_NEGRE)
+            {
+                GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_tauler[i][j + 1] + 1), POS_X_TAULER + (j + 1) * MIDA_QUADRAT, POS_Y_TAULER + (i) * MIDA_QUADRAT, false);
+
+            }
+        }
+    }
+
+}
 
 Tauler::Tauler()
 {

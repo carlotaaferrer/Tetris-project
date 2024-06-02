@@ -60,7 +60,8 @@ public:
 	void desplacamentAbaix();
 	void girar(DireccioGir direccio);
 	void pujar();
-
+	void dibuixBloc(ColorFigura color, int posX, int posY);
+	void dibuixaFigura();
 
 	TipusFigura getTipus() const { return m_tipus; }
 	ColorFigura getColor() const { return m_color; }

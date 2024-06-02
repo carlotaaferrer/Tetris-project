@@ -21,6 +21,8 @@ public:
 	bool mouFigura(int desplacament);
 	int baixaFigura();
 	void escriuTauler(const string& nomFitxer);
+	void dibuixaPartida();
+	Figura apareixFigura();
 
 	Joc() : m_puntuacio(0), m_nivell(0) {}
 
