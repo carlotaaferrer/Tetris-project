@@ -28,7 +28,7 @@ void Partida::actualitza(double deltaTime)
     //          (GRAFIC_FONS,0,0, false) i 
     //          (GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false)
 
-    int i = 1;
+    int i = 8;
 
     GraphicManager::getInstance()->drawSprite(GRAFIC_FONS, 0, 0, false);
     GraphicManager::getInstance()->drawSprite(GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false);
