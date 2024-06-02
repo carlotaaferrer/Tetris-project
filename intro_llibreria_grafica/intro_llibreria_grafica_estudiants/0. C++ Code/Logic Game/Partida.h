@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string>
 #include "InfoJoc.h"
+#include "Figura.h"
 
 using namespace std;
 

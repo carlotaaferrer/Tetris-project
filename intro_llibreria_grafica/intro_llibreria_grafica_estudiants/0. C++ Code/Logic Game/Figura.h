@@ -1,6 +1,8 @@
 #ifndef FIGURA_H
 #define FIGURA_H
 
+#include "InfoJoc.h"
+
 const int N_TIPUSFIGURES = 7;
 const int MAX_AMPLADA = 4;
 const int MAX_ALCADA = 4;
