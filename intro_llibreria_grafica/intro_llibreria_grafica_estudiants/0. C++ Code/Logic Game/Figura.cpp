@@ -9,7 +9,10 @@ void Figura::dibuixaFigura()
 		{
 			if (m_posicioActual[i][j] != 0)
 			{
-				GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_color + 1), POS_X_TAULER + (m_alcada + j) * MIDA_QUADRAT, POS_Y_TAULER + (m_llargada + i - 1) * MIDA_QUADRAT, false);
+				int posX = POS_X_TAULER + (m_columna + j) * MIDA_QUADRAT;
+				int posY = POS_Y_TAULER + (m_fila + i) * MIDA_QUADRAT;
+
+				GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_color + 1), posX, posY, false);
 			}
 		}
 	}
