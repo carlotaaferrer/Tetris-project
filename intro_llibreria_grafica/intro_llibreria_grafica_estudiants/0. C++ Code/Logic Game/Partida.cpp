@@ -7,7 +7,7 @@ Partida::Partida()
     m_fiPartida = false;
     m_temps = 0.0;
     m_puntuacio = 0;
-    m_vel = 1.0;
+    m_vel = 0.25;
     m_nivell = 1;
     m_joc.apareixFigura();
 }
@@ -61,8 +61,8 @@ void Partida::actualitzaNormal(double deltaTime)
             nFilesEliminades = m_joc.baixaFigura();
             if (nFilesEliminades != 0)
             {
-                m_fiPartida = m_joc.apareixFigura();
                 actualitzaPunts(nFilesEliminades);
+                m_fiPartida = m_joc.apareixFigura();
             }
             m_temps = 0.0;
         }

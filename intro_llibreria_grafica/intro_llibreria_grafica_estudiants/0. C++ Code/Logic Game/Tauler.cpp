@@ -14,7 +14,8 @@ void Tauler::dibuixaTauler()
         {
             if (m_tauler[i][j + 2] != COLOR_NEGRE)
             {
-                GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_tauler[i][j + 1] + 1), POS_X_TAULER + (j + 1) * MIDA_QUADRAT, POS_Y_TAULER + (i) * MIDA_QUADRAT, false);
+                GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_tauler[i][j + 2] + 1), POS_X_TAULER + (j + 2) * MIDA_QUADRAT,
+                    POS_Y_TAULER + (i) * MIDA_QUADRAT, false);
 
             }
         }
