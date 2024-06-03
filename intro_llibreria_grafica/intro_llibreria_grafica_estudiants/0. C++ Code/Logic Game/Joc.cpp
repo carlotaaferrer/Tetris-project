@@ -7,43 +7,27 @@ using namespace std;
 
 bool Joc::apareixFigura()
 {
-	TipusFigura tipusFigura = TipusFigura((rand() % N_TIPUS_FIGURES) + 1);
-	int colMaxima = N_COL_TAULER - 2;
-	int columna = (rand() % colMaxima) + 1;
-	int nGir = (rand() % 4);
+	m_figuraBaixant.formaInicial();
+	srand(rand() ^ time(NULL));
+	int figuraRandom = (rand() % N_TIPUS_FIGURES) + 1; // Generar un tipus de figura aleatori
+	int gir = rand() % 3;
+	int posX = 1; // Posicionar la figura a la part superior (fila)
+	int posY = MAX_COL / 2; // Posicionar la figura al centre horitzontal (columnes)
+	m_figuraBaixant.inicialitzaFigura(TipusFigura(figuraRandom), posX, posY);
 
-	if (tipusFigura == FIGURA_O)
-	{
-		colMaxima = N_COL_TAULER - 1;
-	}
-	else
-	{
-		if (tipusFigura == FIGURA_I)
-		{
-			colMaxima = N_COL_TAULER - 3;
-		}
-
-	}
-
-	m_figuraBaixant.inicialitzaFigura(tipusFigura, 1, columna);
-
-	for (int i = 0; i < nGir; i++)
-	{
-		m_figuraBaixant.girar(GIR_HORARI);
-	}
-
-	bool colisiona = m_tauler.xocFigura(m_figuraBaixant);
-	return colisiona;
+	bool xocFigura = m_tauler.xocFigura(m_figuraBaixant);
+	return xocFigura;;
 }
 
 void Joc::novaFigura(InfoFigura figura)
 {
 	m_figuraBaixant.inicialitzaFigura(figura.tipusFigura, figura.fila, figura.columna);
-
 	for (int i = 0; i < figura.gir; i++)
 	{
 		m_figuraBaixant.girar(GIR_HORARI);
 	}
+
+
 }
 
 void Joc::dibuixaPartida()

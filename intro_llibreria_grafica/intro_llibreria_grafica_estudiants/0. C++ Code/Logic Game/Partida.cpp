@@ -18,17 +18,33 @@ void Partida::inicialitza()
 
 void Partida::actualitzaNormal(double deltaTime)
 {
-    if (Keyboard_GetKeyTrg(KEYBOARD_RIGHT))
-        m_joc.mouFigura(1);
-    else
-        if (Keyboard_GetKeyTrg(KEYBOARD_LEFT))
-            m_joc.mouFigura(-1);
-    if (Keyboard_GetKeyTrg(KEYBOARD_UP))
-        m_joc.giraFigura(GIR_HORARI);
-    else
-        if (Keyboard_GetKeyTrg(KEYBOARD_DOWN))
-            m_joc.giraFigura(GIR_ANTI_HORARI);
     int nFilesEliminades;
+
+    if (Keyboard_GetKeyTrg(KEYBOARD_RIGHT))
+    {
+        m_joc.mouFigura(1);
+    }
+    else
+    {
+        if (Keyboard_GetKeyTrg(KEYBOARD_LEFT))
+        {
+            m_joc.mouFigura(-1);
+        }
+    }
+
+    if (Keyboard_GetKeyTrg(KEYBOARD_UP))
+    {
+        m_joc.giraFigura(GIR_HORARI);
+    }
+    else
+    {
+        if (Keyboard_GetKeyTrg(KEYBOARD_DOWN))
+        {
+            m_joc.giraFigura(GIR_ANTI_HORARI);
+        }
+    }
+
+
     if (Keyboard_GetKeyTrg(KEYBOARD_SPACE))
     {
         nFilesEliminades = m_joc.colocaFigura();
