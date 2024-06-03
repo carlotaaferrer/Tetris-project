@@ -74,15 +74,17 @@ void Partida::actualitza(double deltaTime)
     }
 }
 
-void Partida::actualitzaPunts(int nFilesEliminades)
+void Partida::actualitzaPunts(int nFilesCompletades)
 {
-    if (nFilesEliminades == 0)
+    if (nFilesCompletades == 0)
         m_puntuacio += PUNTS_FIGURA;
     else
     {
-        m_puntuacio += PUNTS_FILA;
-        switch (nFilesEliminades)
+        switch (nFilesCompletades)
         {
+        case 1: 
+            m_puntuacio += PUNTS_FILA;
+            break;
         case 2:
             m_puntuacio += DOBLE_FILA;
             break;
