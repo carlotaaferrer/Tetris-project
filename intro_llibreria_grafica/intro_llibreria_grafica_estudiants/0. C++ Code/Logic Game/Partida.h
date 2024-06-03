@@ -7,7 +7,15 @@
 #include "Figura.h"
 #include "Joc.h"
 
-using namespace std;
+const int PUNTS_FIGURA = 10;
+const int PUNTS_FILA = 100;
+const int DOBLE_FILA = 50;
+const int TRIPLE_FILA = 75;
+const int QUADRUPLE_FILA = 100;
+
+const int CANVI_NIVELL = 200;
+const double VELOCITAT_INICIAL = 1.0;
+const double CANVI_VELOCITAT = 0.75;
 
 typedef enum
 {
@@ -20,8 +28,10 @@ class Partida
 public:
     Partida();
     
+    void actualitzaNormal(double deltaTime);
+    void inicialitza();
     void actualitza(double deltaTime);
-
+    void actualitzaPunts(int nFilesEliminades);
 private:
     double m_temps;
     Joc m_joc;

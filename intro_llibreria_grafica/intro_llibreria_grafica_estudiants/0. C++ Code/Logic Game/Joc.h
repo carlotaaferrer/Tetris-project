@@ -22,7 +22,9 @@ public:
 	int baixaFigura();
 	void escriuTauler(const string& nomFitxer);
 	void dibuixaPartida();
-	Figura apareixFigura();
+	bool apareixFigura();
+	void novaFigura(InfoFigura figura);
+	int colocaFigura();
 
 	Joc() : m_puntuacio(0), m_nivell(0) {}
 

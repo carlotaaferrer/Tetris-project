@@ -1,19 +1,49 @@
 #include "Joc.h"
+#include "Figura.h"
 #include <fstream>
 #include <iostream>
 
 using namespace std;
 
-Figura Joc::apareixFigura()
+bool Joc::apareixFigura()
 {
-	srand(rand() ^ time(NULL));
-	int figuraGenerada = rand() % N_TIPUS_FIGURES + 1;
-	int fila = 1, columna = N_COL_TAULER / 2;
+	TipusFigura tipusFigura = TipusFigura((rand() % N_TIPUS_FIGURES) + 1);
+	int colMaxima = N_COL_TAULER - 2;
+	int columna = (rand() % colMaxima) + 1;
+	int nGir = (rand() % 4);
 
-	Figura apareixFigura;
-	apareixFigura.inicialitzaFigura(TipusFigura(figuraGenerada), fila, columna);
+	if (tipusFigura == FIGURA_O)
+	{
+		colMaxima = N_COL_TAULER - 1;
+	}
+	else
+	{
+		if (tipusFigura == FIGURA_I)
+		{
+			colMaxima = N_COL_TAULER - 3;
+		}
 
-	return apareixFigura;
+	}
+
+	m_figuraBaixant.inicialitzaFigura(tipusFigura, 1, columna);
+
+	for (int i = 0; i < nGir; i++)
+	{
+		m_figuraBaixant.girar(GIR_HORARI);
+	}
+
+	bool colisiona = m_tauler.xocFigura(m_figuraBaixant);
+	return colisiona;
+}
+
+void Joc::novaFigura(InfoFigura figura)
+{
+	m_figuraBaixant.inicialitzaFigura(figura.tipusFigura, figura.fila, figura.columna);
+
+	for (int i = 0; i < figura.gir; i++)
+	{
+		m_figuraBaixant.girar(GIR_HORARI);
+	}
 }
 
 void Joc::dibuixaPartida()
@@ -124,4 +154,16 @@ void Joc::escriuTauler(const string& nomFitxer)
 		}
 		fitxer.close();
 	}
+}
+
+int Joc::colocaFigura()
+{
+	int files = 0;
+
+	while(files == -1)
+	{
+		files = baixaFigura();
+	}
+
+	return files;
 }

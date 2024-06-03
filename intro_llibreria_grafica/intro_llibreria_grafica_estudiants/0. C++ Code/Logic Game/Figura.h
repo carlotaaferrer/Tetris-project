@@ -7,6 +7,8 @@ const int N_TIPUSFIGURES = 7;
 const int MAX_AMPLADA = 4;
 const int MAX_ALCADA = 4;
 
+
+
 typedef enum
 {
 	NO_FIGURA = 0,
@@ -18,6 +20,14 @@ typedef enum
 	FIGURA_Z,
 	FIGURA_S
 }TipusFigura;
+
+typedef struct
+{
+	TipusFigura tipusFigura;
+	int fila;
+	int columna;
+	int gir;
+} InfoFigura;
 
 typedef enum
 {

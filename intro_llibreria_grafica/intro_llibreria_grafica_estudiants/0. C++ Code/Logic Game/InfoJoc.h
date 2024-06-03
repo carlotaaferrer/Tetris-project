@@ -29,4 +29,16 @@ const int N_COL_TAULER = 11;
 const int POS_X_TAULER = 120;
 const int POS_Y_TAULER = 100;
 
+//Posició missatge final de partida
+const int FI_JOC_X = 120;
+const int FI_JOC_Y = 300;
+
+//Posició missatge Puntuació
+const int PUNTS_X = 120;
+const int PUNTS_Y = 50;
+
+//Posició missatge Nivell
+const int NIVELL_X = 300;
+const int NIVELL_Y = 50;
+
 #endif

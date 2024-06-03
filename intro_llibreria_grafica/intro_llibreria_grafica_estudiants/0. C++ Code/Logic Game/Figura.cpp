@@ -9,8 +9,7 @@ void Figura::dibuixaFigura()
 		{
 			if (m_posicioActual[i][j] != 0)
 			{
-				dibuixBloc(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT),
-					POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
+				dibuixBloc(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT), POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
 			}
 		}
 	}

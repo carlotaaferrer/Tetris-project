@@ -146,3 +146,26 @@ void Tauler::getValorsTauler(ColorFigura tauler[MAX_FILA][MAX_COL])
         }
     }
 }
+
+void Tauler::dibuixaFigura(const Figura& figura)
+{
+    int posicioActual[MAX_ALCADA][MAX_AMPLADA];
+    int fila = figura.getFila() - 1;
+    int columna = figura.getColumna() + 1;
+
+    ColorFigura colorFigura = figura.getColor();
+    figura.getPosicioActual(posicioActual);
+
+    for (int i = 0; i < figura.getAlcada(); i++)
+    {
+        for (int j = 0; j < figura.getLlargada(); j++)
+        {
+            if (posicioActual[i][j] > 0)
+            {
+                m_tauler[fila][columna] = colorFigura;
+            }
+            columna++;
+        }
+        fila++;
+    }
+}

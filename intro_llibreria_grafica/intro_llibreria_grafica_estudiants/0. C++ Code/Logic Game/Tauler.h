@@ -12,6 +12,7 @@ public:
 	int colocaFigura(const Figura& figura); //coloca la figura a la seva posicio final
 	void inicialitzaTauler(ColorFigura tauler[MAX_FILA][MAX_COL]);
 	void dibuixaTauler();
+	void dibuixaFigura(const Figura& figura);
 
 	void getValorsTauler(ColorFigura tauler[MAX_FILA][MAX_COL]);
 
