@@ -9,10 +9,8 @@ void Figura::dibuixaFigura()
 		{
 			if (m_posicioActual[i][j] != 0)
 			{
-				int posX = POS_X_TAULER + (m_columna + j) * MIDA_QUADRAT;
-				int posY = POS_Y_TAULER + (m_fila + i) * MIDA_QUADRAT;
-
-				GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_color + 1), posX, posY, false);
+				dibuixBloc(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT),
+					POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
 			}
 		}
 	}
