@@ -4,6 +4,7 @@
 
 Partida::Partida()
 {
+    m_fiPartida = false;
     m_temps = 0.0;
     m_puntuacio = 0;
     m_vel = 1.0;

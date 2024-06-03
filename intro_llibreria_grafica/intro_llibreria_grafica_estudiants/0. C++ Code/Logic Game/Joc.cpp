@@ -7,7 +7,6 @@ using namespace std;
 
 bool Joc::apareixFigura()
 {
-	m_figuraBaixant.formaInicial();
 	srand(rand() ^ time(NULL));
 	int figuraRandom = (rand() % N_TIPUS_FIGURES) + 1; // Generar un tipus de figura aleatori
 	int gir = rand() % 3;
