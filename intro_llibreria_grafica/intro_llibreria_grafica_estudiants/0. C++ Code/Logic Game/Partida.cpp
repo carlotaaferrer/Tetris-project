@@ -59,7 +59,7 @@ void Partida::actualitzaNormal(double deltaTime)
         if (m_temps > m_vel)
         {
             nFilesEliminades = m_joc.baixaFigura();
-            if (nFilesEliminades != -1)
+            if (nFilesEliminades != 0)
             {
                 m_fiPartida = m_joc.apareixFigura();
                 actualitzaPunts(nFilesEliminades);

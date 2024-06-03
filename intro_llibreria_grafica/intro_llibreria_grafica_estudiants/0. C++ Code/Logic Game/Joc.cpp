@@ -15,7 +15,7 @@ bool Joc::apareixFigura()
 	m_figuraBaixant.inicialitzaFigura(TipusFigura(figuraRandom), posX, posY);
 
 	bool xocFigura = m_tauler.xocFigura(m_figuraBaixant);
-	return xocFigura;;
+	return xocFigura;
 }
 
 void Joc::novaFigura(InfoFigura figura)
@@ -25,8 +25,6 @@ void Joc::novaFigura(InfoFigura figura)
 	{
 		m_figuraBaixant.girar(GIR_HORARI);
 	}
-
-
 }
 
 void Joc::dibuixaPartida()
