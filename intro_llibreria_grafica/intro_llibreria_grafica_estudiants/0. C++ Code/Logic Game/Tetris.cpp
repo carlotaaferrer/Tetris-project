@@ -64,11 +64,13 @@ int Tetris::jocPartida(Screen& pantalla, ModeJoc mode, const string& nomFitxerIn
     Partida game(mode);
     game.inicialitzaPartida(nomFitxerInicial, nomFitxerFigures, nomFitxerMoviments);
 
+    PlaySound(TEXT("./data/Audio/tetris-theme-korobeiniki-rearranged-arr-for-strings-185592.wav"), NULL, SND_FILENAME | SND_LOOP | SND_ASYNC);
+
     Uint64 i = SDL_GetPerformanceCounter();
     Uint64 j = 0;
     double deltaTime = 0;
 
-    while (!Keyboard_GetKeyTrg(KEYBOARD_ESCAPE))
+    while (!Keyboard_GetKeyTrg(KEYBOARD_ESCAPE) && !game.getPartidaPerduda())
     {
         j = i;
         i = SDL_GetPerformanceCounter();
@@ -77,6 +79,8 @@ int Tetris::jocPartida(Screen& pantalla, ModeJoc mode, const string& nomFitxerIn
         game.actualitza(deltaTime);
         pantalla.update();
     }
+
+    PlaySound(NULL, 0, 0);
 
     int punts = game.getPuntuacio();
 
@@ -120,7 +124,3 @@ void Tetris::llistaPunts(const string& nomFitxer)
 
     fitxer.close();
 }
-
-
-
-

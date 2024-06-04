@@ -1,6 +1,10 @@
 #include "Partida.h"
 #include "GraphicManager.h"
 #include <fstream>
+#include <windows.h>
+#include <mmsystem.h>
+
+#pragma comment(lib, "winmm.lib")
 
 Partida::Partida()
 {
