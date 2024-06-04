@@ -75,7 +75,7 @@ void Partida::inicialitzaMovimentsProva(const string& nomFitxer)
 
 void Partida::actualitzaPartida(double deltaTime)
 {
-    int nFilesEliminades;
+    int filesFora;
 
     if (Keyboard_GetKeyTrg(KEYBOARD_RIGHT))
     {
@@ -101,8 +101,8 @@ void Partida::actualitzaPartida(double deltaTime)
 
     if (Keyboard_GetKeyTrg(KEYBOARD_SPACE))
     {
-        nFilesEliminades = m_joc.colocarFigura();
-        actualitzaPunts(nFilesEliminades);
+        filesFora = m_joc.colocarFigura();
+        actualitzaPunts(filesFora);
         m_partidaPerdida = m_joc.apareixFigura();
         m_temps = 0.0;
     }
@@ -112,12 +112,12 @@ void Partida::actualitzaPartida(double deltaTime)
 
         if (m_temps > m_vel)
         {
-            nFilesEliminades = m_joc.baixarFigura();
+            filesFora = m_joc.baixarFigura();
 
-            if (nFilesEliminades != -1)
+            if (filesFora != -1)
             {
                 m_partidaPerdida = m_joc.apareixFigura();
-                actualitzaPunts(nFilesEliminades);
+                actualitzaPunts(filesFora);
             }
 
             m_temps = 0.0;
@@ -208,8 +208,8 @@ void Partida::actualitzaProva(double deltaTime)
 
 void Partida::actualitza(double deltaTime)
 {
-    string msgPunts = "Puntuacio: " + to_string(m_puntuacio);
-    string msgNivell = "Nivell: " + to_string(m_nivell);
+    string puntacio = "Puntuacio: " + to_string(m_puntuacio);
+    string nivell = "Nivell: " + to_string(m_nivell);
 
     if (!m_partidaPerdida)
     {
@@ -228,39 +228,22 @@ void Partida::actualitza(double deltaTime)
     GraphicManager::getInstance()->drawSprite(GRAFIC_FONS, 0, 0, false);
     m_joc.dibuixaPartida();
 
-    GraphicManager::getInstance()->drawFont(FONT_WHITE_30, POS_X_PUNTUACIO, POS_Y_PUNTUACIO, 0.8, msgPunts);
-    GraphicManager::getInstance()->drawFont(FONT_WHITE_30, POS_X_NIVELL, POS_Y_NIVELL, 0.8, msgNivell);
+    GraphicManager::getInstance()->drawFont(FONT_WHITE_30, POS_X_PUNTUACIO, POS_Y_PUNTUACIO, 0.8, puntacio);
+    GraphicManager::getInstance()->drawFont(FONT_WHITE_30, POS_X_NIVELL, POS_Y_NIVELL, 0.8, nivell);
 
     if (m_partidaPerdida)
     {
-        string msgFinal = "GAME OVER";
-        GraphicManager::getInstance()->drawFont(FONT_WHITE_30, POS_X_FINAL_JOC, POS_Y_FINAL_JOC, 1.8, msgFinal);
+        GraphicManager::getInstance()->drawSprite(GRAFIC_END_GAME, 15, 0, false);
     }
 }
 
 void Partida::actualitzaPunts(int nFilesEliminades)
 {
-    if (nFilesEliminades == 0)
-        m_puntuacio += PUNTS_FIGURA;
-    else
-    {
-        m_puntuacio += PUNTS_FILA;
-        switch (nFilesEliminades)
-        {
-        case 2:
-            m_puntuacio += DOBLE_FILA;
-            break;
-        case 3:
-            m_puntuacio += TRIPLE_FILA;
-            break;
-        case 4:
-            m_puntuacio += QUADRUPLE_FILA;
-            break;
-        }
-    }
-    if (m_puntuacio > (m_nivell * CANVI_NIVELL))
-    {
-        m_nivell += 1;
-        m_vel *= CANVI_VELOCITAT;
-    }
+   m_puntuacio = m_puntuacio + puntuacio[nFilesEliminades];
+
+   if (m_puntuacio > m_nivell * puntsSeguentNivell)
+   {
+
+   }
+
 }

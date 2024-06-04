@@ -94,6 +94,9 @@ string GraphicManager::getImagePath(IMAGE_NAME name) {
     case GRAFIC_QUADRAT_VERD:
         path = "data/Graphics/quadrat_verd.png";
         break;
+    case GRAFIC_END_GAME:
+        path = "data/Graphics/end_game.png";
+        break;
     default:
         path = "";
         break;

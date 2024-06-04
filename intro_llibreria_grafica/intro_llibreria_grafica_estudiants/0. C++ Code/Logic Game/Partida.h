@@ -17,6 +17,9 @@ const int CANVI_NIVELL = 200;
 const double VELOCITAT_INICIAL = 1.0;
 const double CANVI_VELOCITAT = 0.75;
 
+const int puntsSeguentNivell;
+const int puntuacio[5] = { 10, 100, 150, 175, 200 };
+
 typedef enum
 {
 	MODE_NORMAL,

@@ -33,6 +33,7 @@ private:
 	Figura m_figuraBaixant;
 	int m_puntuacio;
 	int m_nivell;
+	Figura m_nextFigura;
 };
 
 #endif
