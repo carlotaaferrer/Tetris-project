@@ -243,7 +243,7 @@ void Partida::actualitzaPunts(int nFilesEliminades)
 
    if (m_puntuacio > m_nivell * puntsSeguentNivell)
    {
-
+       m_nivell = m_nivell + 1;
+       m_vel = m_vel + augmentVelocitatNivell;
    }
-
 }
