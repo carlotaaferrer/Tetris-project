@@ -1,9 +1,12 @@
 #include "Joc.h"
-#include "Figura.h"
 #include <fstream>
-#include <iostream>
-
 using namespace std;
+
+void Joc::dibuixaPartida()
+{
+	m_tauler.dibuixaTauler();
+	m_figuraBaixant.dibuixaFigura();
+}
 
 bool Joc::apareixFigura()
 {
@@ -18,22 +21,17 @@ bool Joc::apareixFigura()
 	return xocFigura;
 }
 
-void Joc::novaFigura(InfoFigura figura)
+void Joc::crearFigura(InfoFigura Tipusfigura)
 {
-	m_figuraBaixant.inicialitzaFigura(figura.tipusFigura, figura.fila, figura.columna);
-	for (int i = 0; i < figura.gir; i++)
+	m_figuraBaixant.inicialitzaFigura(Tipusfigura.tipus, Tipusfigura.fila, Tipusfigura.columna);
+
+	for (int i = 0; i < Tipusfigura.gir; i++)
 	{
-		m_figuraBaixant.girar(GIR_HORARI);
+		m_figuraBaixant.giraFigura(GIR_HORARI);
 	}
 }
 
-void Joc::dibuixaPartida()
-{
-	m_tauler.dibuixaTauler();
-	m_figuraBaixant.dibuixaFigura();
-}
-
-void Joc::inicialitza(const string& nomFitxer)
+void Joc::inicialitzaPartida(const string& nomFitxer)
 {
 	ifstream Fitxer;
 	Fitxer.open(nomFitxer);
@@ -47,7 +45,7 @@ void Joc::inicialitza(const string& nomFitxer)
 
 		for (int i = 0; i < gir; i++)
 		{
-			m_figuraBaixant.girar(GIR_HORARI);
+			m_figuraBaixant.giraFigura(GIR_HORARI);
 		}
 
 		for (int i = 0; i < MAX_FILA; i++)
@@ -64,9 +62,9 @@ void Joc::inicialitza(const string& nomFitxer)
 	}
 }
 
-bool Joc::giraFigura(DireccioGir direccio)
+bool Joc::girarFigura(DireccioGir direccio)
 {
-	m_figuraBaixant.girar(direccio);
+	m_figuraBaixant.giraFigura(direccio);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
 
 	if (xoquen == true)
@@ -79,12 +77,26 @@ bool Joc::giraFigura(DireccioGir direccio)
 		{
 			direccio = GIR_HORARI;
 		}
-		m_figuraBaixant.girar(direccio);
+		m_figuraBaixant.giraFigura(direccio);
 	}
 	return !xoquen; //sempre retornem que no xoquen perque l'objectiu d'aquesta funcio es arreglar el xoc entre dues figures perque no passi
 }
 
-bool Joc::mouFigura(int desplacament)
+int Joc::baixarFigura()
+{
+	int nFiles = -1;
+	m_figuraBaixant.desplacamentVertical();
+
+	if (m_tauler.xocFigura(m_figuraBaixant))
+	{
+		m_figuraBaixant.pujaFigura();
+		nFiles = m_tauler.colocaFigura(m_figuraBaixant);
+		m_figuraBaixant.inicialitzaFigura(NO_FIGURA, -1, -1);
+	}
+	return nFiles;
+}
+
+bool Joc::desplacamentFigura(int desplacament)
 {
 	m_figuraBaixant.desplacamentLateral(desplacament);
 	bool xoquen = m_tauler.xocFigura(m_figuraBaixant);
@@ -97,24 +109,25 @@ bool Joc::mouFigura(int desplacament)
 	return !xoquen; //retorna sempre !xoquen ja que l'objectiu de la funcio es arreglar un joc si al moure xoquen
 }
 
-int Joc::baixaFigura()
-{
-	int nFiles = 0;
-	m_figuraBaixant.desplacamentAbaix();
 
-	if (m_tauler.xocFigura(m_figuraBaixant))
+
+int Joc::colocarFigura()
+{
+	int files;
+	do
 	{
-		m_figuraBaixant.pujar();
-		nFiles = m_tauler.colocaFigura(m_figuraBaixant);
-		m_figuraBaixant.inicialitzaFigura(NO_FIGURA, -1, -1);
-	}
-	return nFiles;
+		files = baixarFigura();
+	} while (files == -1);
+	return files;
 }
 
 void Joc::escriuTauler(const string& nomFitxer)
 {
+	ColorFigura tauler[MAX_FILA][MAX_COL];
+
 	ofstream fitxer;
 	fitxer.open(nomFitxer);
+
 	if (fitxer.is_open())
 	{
 		if (m_figuraBaixant.getTipus() != NO_FIGURA)
@@ -122,7 +135,6 @@ void Joc::escriuTauler(const string& nomFitxer)
 			m_tauler.colocaFigura(m_figuraBaixant);
 		}
 
-		ColorFigura tauler[MAX_FILA][MAX_COL];
 		m_tauler.getValorsTauler(tauler);
 
 		for (int i = 0; i < MAX_FILA; i++)
@@ -137,14 +149,3 @@ void Joc::escriuTauler(const string& nomFitxer)
 	}
 }
 
-int Joc::colocaFigura()
-{
-	int files = 0;
-
-	while(files == -1)
-	{
-		files = baixaFigura();
-	}
-
-	return files;
-}

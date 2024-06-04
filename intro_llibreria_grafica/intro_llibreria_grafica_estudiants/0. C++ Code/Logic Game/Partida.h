@@ -1,11 +1,11 @@
-#ifndef PARTIDA_H
-#define PARTIDA_H
+#ifndef PARTIDA
+#define PARTIDA
 
-#include <stdio.h>
-#include <string>
-#include "InfoJoc.h"
-#include "Figura.h"
 #include "Joc.h"
+#include "InfoJoc.h"
+#include "LlistaFigura.h"
+#include "LlistaMoviment.h"
+#include <ctime>
 
 const int PUNTS_FIGURA = 10;
 const int PUNTS_FILA = 100;
@@ -19,27 +19,43 @@ const double CANVI_VELOCITAT = 0.75;
 
 typedef enum
 {
-    MODE_NORMAL,
-    MODE_TEST
+	MODE_NORMAL,
+	MODE_TEST
 } ModeJoc;
 
-class Partida 
+class Partida
 {
 public:
-    Partida();
-    
-    void actualitzaNormal(double deltaTime);
-    void inicialitza();
-    void actualitza(double deltaTime);
-    void actualitzaPunts(int nFilesEliminades);
-private:
-    double m_temps;
-    Joc m_joc;
-    ModeJoc m_mode;
-    int m_puntuacio;
-    int m_nivell;
-    double m_vel;
-    bool m_fiPartida;
-};
+	Partida();
+	Partida(ModeJoc mode) : m_mode(mode), m_temps(0.0), m_puntuacio(0), m_nivell(1), m_vel(VELOCITAT_INICIAL), m_partidaPerdida(false)
+	{
+		srand(time(0));
+	}
 
-#endif 
+	void inicialitzaPartida(const string& nomFitxerInicial, const string& nomFitxerFigures, const string& nomFitxerMoviments);
+	void actualitza(double deltaTime);
+
+	void actualitzaPunts(int nFilesEliminades);
+	void actualitzaPartida(double deltaTime);
+	void actualitzaProva(double deltaTime);
+	void inicialitzaFiguresProva(const string& nomFitxer);
+	void inicialitzaMovimentsProva(const string& nomFitxer);
+
+	int getPuntuacio() const { return m_puntuacio; }
+
+private:
+	Joc m_joc;
+	ModeJoc m_mode;
+	double m_temps;
+	int m_puntuacio;
+	int m_nivell;
+	LlistaFigura m_figura;
+	LlistaMoviment m_moviment;
+	double m_vel;
+	bool m_partidaPerdida;
+
+
+
+
+};
+#endif

@@ -1,5 +1,4 @@
 #include "Figura.h"
-#include "GraphicManager.h"
 
 void Figura::dibuixaFigura()
 {
@@ -9,42 +8,10 @@ void Figura::dibuixaFigura()
 		{
 			if (m_posicioActual[i][j] != 0)
 			{
-				dibuixBloc(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT), POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
+				dibuixaQuadrat(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT), POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
 			}
 		}
 	}
-}
-
-void Figura::dibuixBloc(ColorFigura color, int posX, int posY)
-{
-	IMAGE_NAME grafic;
-
-	switch (color)
-	{
-	case COLOR_GROC:
-		grafic = GRAFIC_QUADRAT_GROC;
-		break;
-	case COLOR_BLAUCEL:
-		grafic = GRAFIC_QUADRAT_BLAUCEL;
-		break;
-	case COLOR_MAGENTA:
-		grafic = GRAFIC_QUADRAT_MAGENTA;
-		break;
-	case COLOR_TARONJA:
-		grafic = GRAFIC_QUADRAT_TARONJA;
-		break;
-	case COLOR_BLAUFOSC:
-		grafic = GRAFIC_QUADRAT_BLAUFOSC;
-		break;
-	case COLOR_VERMELL:
-		grafic = GRAFIC_QUADRAT_VERMELL;
-		break;
-	case COLOR_VERD:
-		grafic = GRAFIC_QUADRAT_VERD;
-		break;
-	}
-
-	GraphicManager::getInstance()->drawSprite(grafic, posX, posY, false);
 }
 
 void Figura::recuperaForma()
@@ -56,6 +23,92 @@ void Figura::recuperaForma()
 			m_posicioActual[i][j] = 0;
 		}
 	}
+}
+
+void Figura::inicialitzaForma(TipusFigura tipus)
+{
+	switch (tipus)
+	{
+	case FIGURA_J:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][0] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_BLAUFOSC;
+		break;
+	case FIGURA_L:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][2] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_TARONJA;
+		break;
+	case FIGURA_S:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[0][2] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_color = COLOR_VERD;
+		break;
+	case FIGURA_Z:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][0] = 1;
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_VERMELL;
+		break;
+	case FIGURA_T:
+		m_llargada = 3;
+		m_alcada = 3;
+		recuperaForma();
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_color = COLOR_MAGENTA;
+		break;
+	case FIGURA_I:
+		m_llargada = 4;
+		m_alcada = 4;
+		recuperaForma();
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_posicioActual[1][2] = 1;
+		m_posicioActual[1][3] = 1;
+		m_color = COLOR_BLAUCEL;
+		break;
+	case FIGURA_O:
+		m_llargada = 2;
+		m_alcada = 2;
+		recuperaForma();
+		m_posicioActual[0][0] = 1;
+		m_posicioActual[0][1] = 1;
+		m_posicioActual[1][0] = 1;
+		m_posicioActual[1][1] = 1;
+		m_color = COLOR_GROC;
+		break;
+	}
+}
+
+void Figura::inicialitzaFigura(TipusFigura tipus, int fila, int columna)
+{
+	m_gir = 0;
+	inicialitzaForma(tipus);
+	m_tipus = tipus;
+	m_columna = columna;
+	m_fila = fila;
 }
 
 void Figura::getPosicioActual(int posicioActual[MAX_ALCADA][MAX_AMPLADA]) const
@@ -70,114 +123,29 @@ void Figura::getPosicioActual(int posicioActual[MAX_ALCADA][MAX_AMPLADA]) const
 
 }
 
-void Figura::inicialitzaForma(TipusFigura tipus)
-{
-	switch (tipus)
-	{
-	case FIGURA_O:
-		m_llargada = 2;
-		m_alcada = 2;
-		m_posicioActual[0][0] = 1;
-		m_posicioActual[0][1] = 1;
-		m_posicioActual[1][0] = 1;
-		m_posicioActual[1][1] = 1;
-		m_color = COLOR_GROC;
-		break;
-	case FIGURA_I:
-		m_llargada = 4;
-		m_alcada = 4;
-		recuperaForma(); //inicialitza la matriu amb 0 abans d'asignar nous valors
-		m_posicioActual[1][0] = 1;
-		m_posicioActual[1][1] = 1;
-		m_posicioActual[1][2] = 1;
-		m_posicioActual[1][3] = 1;
-		m_color = COLOR_BLAUCEL;
-		break;
-	case FIGURA_T:
-		m_llargada = 3;
-		m_alcada = 3;
-		recuperaForma();
-		m_posicioActual[0][1] = 1;
-		m_posicioActual[1][0] = 1;
-		m_posicioActual[1][1] = 1;
-		m_posicioActual[1][2] = 1;
-		m_color = COLOR_MAGENTA;
-		break;
-	case FIGURA_L:
-		m_llargada = 3;
-		m_alcada = 3;
-		recuperaForma();
-		m_posicioActual[0][2] = 1;
-		m_posicioActual[1][0] = 1;
-		m_posicioActual[1][1] = 1;
-		m_posicioActual[1][2] = 1;
-		m_color = COLOR_TARONJA;
-		break;
-	case FIGURA_J:
-		m_llargada = 3;
-		m_alcada = 3;
-		recuperaForma();
-		m_posicioActual[0][0] = 1;
-		m_posicioActual[1][0] = 1;
-		m_posicioActual[1][1] = 1;
-		m_posicioActual[1][2] = 1;
-		m_color = COLOR_BLAUFOSC;
-		break;
-	case FIGURA_Z:
-		m_llargada = 3;
-		m_alcada = 3;
-		recuperaForma();
-		m_posicioActual[0][0] = 1;
-		m_posicioActual[0][1] = 1;
-		m_posicioActual[1][1] = 1;
-		m_posicioActual[1][2] = 1;
-		m_color = COLOR_VERMELL;
-		break;
-	case FIGURA_S:
-		m_llargada = 3;
-		m_alcada = 3;
-		recuperaForma();
-		m_posicioActual[0][1] = 1;
-		m_posicioActual[0][2] = 1;
-		m_posicioActual[1][0] = 1;
-		m_posicioActual[1][1] = 1;
-		m_color = COLOR_VERD;
-		break;
-	}
-
-}
-
-void Figura::inicialitzaFigura(TipusFigura tipus, int fila, int columna)
-{
-	m_tipus = tipus;
-	m_gir = 0;
-	m_fila = fila;
-	m_columna = columna;
-	inicialitzaForma(tipus);
-}
-
 void Figura::desplacamentLateral(int desplacament)
 {
 	m_columna += desplacament;
 }
 
-void Figura::desplacamentAbaix()
+void Figura::desplacamentVertical()
 {
 	m_fila += 1;
 }
 
-void Figura::pujar()
+void Figura::pujaFigura()
 {
 	m_fila -= 1;
 }
 
-void Figura::girar(DireccioGir direccio) //transposar matriu + invertir files o invertir columnes
+void Figura::giraFigura(DireccioGir direccio)
 {
-	transposarMatriu();
+	trasposarPosicioActual();
 
 	if (direccio == GIR_HORARI)
 	{
 		invertirColumnes();
+
 		if (m_gir == 3)
 		{
 			m_gir = 0;
@@ -191,15 +159,21 @@ void Figura::girar(DireccioGir direccio) //transposar matriu + invertir files o 
 	else
 	{
 		invertirFiles();
+
 		if (m_gir == 0)
+		{
 			m_gir = 3;
+		}
+
 		else
+		{
 			m_gir--;
+		}
 	}
 }
 
 
-void Figura::transposarMatriu()
+void Figura::trasposarPosicioActual()
 {
 	int trasposada;
 
@@ -265,3 +239,4 @@ void Figura::invertirFiles()
 		}
 	}
 }
+
