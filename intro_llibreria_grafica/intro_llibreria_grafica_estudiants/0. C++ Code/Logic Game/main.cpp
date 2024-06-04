@@ -9,6 +9,8 @@
 #include <string>
 #include <conio.h>      /* getch */ 
 #include "./Tetris.h"
+#include <mmsystem.h> 
+#pragma comment(lib, "winmm.lib")
 
 //Definicio necesaria per poder incloure la llibreria i que trobi el main
 #define SDL_MAIN_HANDLED
@@ -66,6 +68,7 @@ int main(int argc, const char* argv[])
         switch (opcio)
         {
         case '1':
+            PlaySound(TEXT("./data/Audio/tetris-theme-korobeiniki-rearranged-arr-for-strings-185592.wav"), NULL, SND_FILENAME | SND_LOOP | SND_ASYNC);
             punts = tetris.jocPartida(pantalla, MODE_NORMAL, "", "", "");
             cout << "Nom del jugador: ";
             cin >> nomJugador;

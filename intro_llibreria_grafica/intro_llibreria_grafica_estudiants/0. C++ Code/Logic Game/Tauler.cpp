@@ -4,6 +4,46 @@
 #include <iostream>
 using namespace std;
 
+void Tauler::dibuixaTauler()
+{
+    GraphicManager::getInstance()->drawSprite(GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false);
+
+    for (int i = 0; i < MAX_FILA; i++)
+    {
+        for (int j = 0; j < MAX_COL; j++)
+        {
+            if (m_tauler[i][j + 2] != COLOR_NEGRE)
+            {
+                GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_tauler[i][j + 2] + 1), POS_X_TAULER + (j + 1) * MIDA_QUADRAT, POS_Y_TAULER + (i)*MIDA_QUADRAT, false);
+
+            }
+        }
+    }
+}
+
+void Tauler::dibuixaFigura(const Figura& figura)
+{
+    int posicioActual[MAX_ALCADA][MAX_AMPLADA];
+    int fila = figura.getFila() - 1;
+    int columna = figura.getColumna() + 1;
+
+    ColorFigura colorFigura = figura.getColor();
+    figura.getPosicioActual(posicioActual);
+
+    for (int i = 0; i < figura.getAlcada(); i++)
+    {
+        for (int j = 0; j < figura.getLlargada(); j++)
+        {
+            if (posicioActual[i][j] > 0)
+            {
+                m_tauler[fila][columna] = colorFigura;
+            }
+            columna++;
+        }
+        fila++;
+    }
+}
+
 Tauler::Tauler()
 {
     for (int i = 0; i < MAX_FILA; i++)
@@ -139,42 +179,6 @@ void Tauler::eliminaFila(int fila)
     m_casellesLliures[0] = MAX_COL;
 }
 
-void Tauler::dibuixaFigura(const Figura& figura)
-{
-    int posicioActual[MAX_ALCADA][MAX_AMPLADA];
-    int fila = figura.getFila() - 1;
-    int columna = figura.getColumna() + 1;
 
-    ColorFigura colorFigura = figura.getColor();
-    figura.getPosicioActual(posicioActual);
 
-    for (int i = 0; i < figura.getAlcada(); i++)
-    {
-        for (int j = 0; j < figura.getLlargada(); j++)
-        {
-            if (posicioActual[i][j] > 0)
-            {
-                m_tauler[fila][columna] = colorFigura;
-            }
-            columna++;
-        }
-        fila++;
-    }
-}
 
-void Tauler::dibuixaTauler()
-{
-    GraphicManager::getInstance()->drawSprite(GRAFIC_TAULER, POS_X_TAULER, POS_Y_TAULER, false);
-
-    for (int i = 0; i < MAX_FILA; i++)
-    {
-        for (int j = 0; j < MAX_COL; j++)
-        {
-            if (m_tauler[i][j + 2] != COLOR_NEGRE)
-            {
-                GraphicManager::getInstance()->drawSprite(IMAGE_NAME(m_tauler[i][j + 2] + 1), POS_X_TAULER + (j + 2) * MIDA_QUADRAT, POS_Y_TAULER + (i)*MIDA_QUADRAT, false);
-
-            }
-        }
-    }
-}
