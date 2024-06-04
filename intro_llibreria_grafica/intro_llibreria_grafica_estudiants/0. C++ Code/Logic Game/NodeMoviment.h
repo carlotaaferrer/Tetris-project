@@ -5,14 +5,18 @@
 class NodeMoviment
 {
 public:
-    NodeMoviment() { m_next = nullptr; };
+
+    NodeMoviment* getSeguentMoviment() { return m_seguentMoviment; }
+    void setSeguentMoviment(NodeMoviment* seguentMoviment) { m_seguentMoviment = seguentMoviment; }
+    TipusMoviment getNumero() { return m_numero; }
+    void setNumero(const TipusMoviment& numero) { m_numero = numero; }
+
+    NodeMoviment(const TipusMoviment& numero) { m_numero = numero; m_seguentMoviment = nullptr; }
+
+    NodeMoviment() { m_seguentMoviment = nullptr; };
     ~NodeMoviment() {};
-    NodeMoviment(const TipusMoviment& valor) { m_valor = valor; m_next = nullptr; }
-    NodeMoviment* getNext() { return m_next; }
-    void setNext(NodeMoviment* next) { m_next = next; }
-    TipusMoviment getValor() { return m_valor; }
-    void setValor(const TipusMoviment& valor) { m_valor = valor; }
+
 private:
-    TipusMoviment m_valor;
-    NodeMoviment* m_next;
+    TipusMoviment m_numero;
+    NodeMoviment* m_seguentMoviment;
 };

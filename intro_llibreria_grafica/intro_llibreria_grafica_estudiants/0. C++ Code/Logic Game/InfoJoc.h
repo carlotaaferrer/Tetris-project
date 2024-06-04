@@ -64,11 +64,11 @@ const int N_COL_TAULER = 11;
 const int POS_X_TAULER = 120;
 const int POS_Y_TAULER = 100;
 
-const int POS_X_PUNTUACIO = 120;
-const int POS_Y_PUNTUACIO = 50;
+const int POS_X_PUNTUACIO = 70;
+const int POS_Y_PUNTUACIO = 30;
 
-const int POS_X_NIVELL = 300;
-const int POS_Y_NIVELL = 50;
+const int POS_X_NIVELL = 350;
+const int POS_Y_NIVELL = 30;
 
 const int POS_X_FINAL_JOC = 120;
 const int POS_Y_FINAL_JOC = 300;

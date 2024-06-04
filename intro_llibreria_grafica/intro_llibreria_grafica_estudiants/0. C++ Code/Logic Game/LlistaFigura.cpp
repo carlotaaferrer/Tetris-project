@@ -1,23 +1,25 @@
-
-
 #include "LlistaFigura.h"
 
 LlistaFigura::~LlistaFigura()
 {
-	while (m_primer != nullptr)
+	while (moviment1 != nullptr)
+	{
 		elimina();
+	}
 }
 
 LlistaFigura::LlistaFigura(const LlistaFigura& l)
 {
-	m_primer = nullptr;
-	m_ultim = nullptr;
-	NodeFigura* aux = l.m_primer;
-	NodeFigura* aux_nova = m_primer;
-	while (aux != nullptr)
+	moviment1 = nullptr;
+	moviment2 = nullptr;
+
+	NodeFigura* movimentProva1 = l.moviment1;
+	NodeFigura* movimentProva2 = moviment1;
+
+	while (movimentProva1 != nullptr)
 	{
-		aux_nova = insereix(aux->getValor());
-		aux = aux->getNext();
+		movimentProva2 = insereix(movimentProva1->getNumero());
+		movimentProva1 = movimentProva1->getSeguentFigura();
 	}
 
 }
@@ -26,66 +28,74 @@ LlistaFigura& LlistaFigura::operator=(const LlistaFigura& l)
 {
 	if (this != &l)
 	{
-		while (m_primer != nullptr)
-			elimina();
-		NodeFigura* aux = l.m_primer;
-		NodeFigura* aux_nova = m_primer;
-		while (aux != nullptr)
+		while (moviment1 != nullptr)
 		{
-			aux_nova = insereix(aux->getValor());
-			aux = aux->getNext();
+			elimina();
+		}
+
+		NodeFigura* movimentProva1 = l.moviment1;
+		NodeFigura* movimentProva2 = moviment1;
+
+		while (movimentProva1 != nullptr)
+		{
+			movimentProva2 = insereix(movimentProva1->getNumero());
+			movimentProva1 = movimentProva1->getSeguentFigura();
 		}
 	}
+
 	return *this;
 }
 
-NodeFigura* LlistaFigura::insereix(const InfoFigura& valor)
+NodeFigura* LlistaFigura::insereix(const InfoFigura& numero)
 {
-	NodeFigura* aux = new NodeFigura;
-	if (aux != nullptr)
+	NodeFigura* movimentProva = new NodeFigura;
+
+	if (movimentProva != nullptr)
 	{
-		aux->setValor(valor);
-		aux->setNext(nullptr);
-		if (m_primer == nullptr)
+		movimentProva->setNumero(numero);
+		movimentProva->setSeguentFigura(nullptr);
+
+		if (moviment1 == nullptr)
 		{
-			m_primer = aux;
+			moviment1 = movimentProva;
 		}
 		else
 		{
-			m_ultim->setNext(aux);
+			moviment2->setSeguentFigura(movimentProva);
 		}
-		m_ultim = aux;
+		moviment2 = movimentProva;
 	}
 
-	return aux;
+	return movimentProva;
 }
 
 void LlistaFigura::elimina()
 {
-	NodeFigura* aux;
-	if (m_primer == m_ultim)
+	NodeFigura* movimentProva;
+
+	if (moviment1 == moviment2)
 	{
-		delete m_primer;
-		m_primer = nullptr;
-		m_ultim = nullptr;
+		delete moviment1;
+		moviment1 = nullptr;
+		moviment2 = nullptr;
 	}
 	else
 	{
-		aux = m_primer->getNext();
-		delete m_primer;
-		m_primer = aux;
+		movimentProva = moviment1->getSeguentFigura();
+		delete moviment1;
+		moviment1 = movimentProva;
 	}
 }
 
-int LlistaFigura::getNElements() const
+int LlistaFigura::getmoviments() const
 {
-	int nElements = 0;
-	NodeFigura* aux = m_primer;
-	while (aux != NULL)
+	int tipus = 0;
+	NodeFigura* movimentProva = moviment1;
+	while (movimentProva != NULL)
 	{
-		nElements++;
-		aux = aux->getNext();
+		tipus++;
+		movimentProva = movimentProva->getSeguentFigura();
 	}
 
-	return nElements;
+	return tipus;
 }

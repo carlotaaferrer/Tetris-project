@@ -5,14 +5,18 @@
 class NodeFigura
 {
 public:
-    NodeFigura() { m_next = nullptr; };
+
+    NodeFigura* getSeguentFigura() { return m_seguentFigura; }
+    void setSeguentFigura(NodeFigura* seguentFigura) { m_seguentFigura = seguentFigura; }
+    InfoFigura getNumero() { return m_numero; }
+    void setNumero(const InfoFigura& numero) { m_numero = numero; }
+
+    NodeFigura(const InfoFigura& numero) { m_numero = numero; m_seguentFigura = nullptr; }
+
+    NodeFigura() { m_seguentFigura = nullptr; };
     ~NodeFigura() {};
-    NodeFigura(const InfoFigura& valor) { m_valor = valor; m_next = nullptr; }
-    NodeFigura* getNext() { return m_next; }
-    void setNext(NodeFigura* next) { m_next = next; }
-    InfoFigura getValor() { return m_valor; }
-    void setValor(const InfoFigura& valor) { m_valor = valor; }
+
 private:
-    InfoFigura m_valor;
-    NodeFigura* m_next;
+    InfoFigura m_numero;
+    NodeFigura* m_seguentFigura;
 };

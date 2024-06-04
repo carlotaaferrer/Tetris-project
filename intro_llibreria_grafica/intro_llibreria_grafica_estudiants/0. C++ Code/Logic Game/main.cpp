@@ -3,6 +3,7 @@
 #include <conio.h>
 #include "./Tetris.h"
 #include <mmsystem.h> 
+#include "Partida.h"
 #pragma comment(lib, "winmm.lib")
 
 #define SDL_MAIN_HANDLED
@@ -17,31 +18,37 @@ void mostraMenu()
 {
     cout << endl;
 
-    cout << ".___________. ________.___________..______       __       _______." << endl;
-    cout << "|           ||   ____||           ||   _  /     |  |     /       |" << endl;
-    cout << "`---|  |----`|  |__   `---|  |----`|  |_)  |    |  |    |   (----`" << endl;
-    cout << "    |  |     |   __|      |  |     |      /     |  |     /   / " << endl;
-    cout << "    |  |     |  |____     |  |     |  |/  (----.|  | .----)   | " << endl;
-    cout << "    |__|     |_______|    |__|     | _| `._____||__| |_______/ " << endl;
+    cout << "   .___________. ________.___________..______       __       _______." << endl;
+    cout << "   |           ||   ____||           ||   _  /     |  |     /       |" << endl;
+    cout << "   `---|  |----`|  |__   `---|  |----`|  |_)  |    |  |    |   (----`" << endl;
+    cout << "       |  |     |   __|      |  |     |      /     |  |     /   / " << endl;
+    cout << "       |  |     |  |____     |  |     |  |/  (----.|  | .----)   | " << endl;
+    cout << "       |__|     |_______|    |__|     | _| `._____||__| |_______/ " << endl;
 
     cout << endl;
 
-    cout << "------------------------------------------------------------------" << endl;
-    cout << "Entra 1 per jugar una partida" << endl;
-    cout << "Entra 2 per executar el mode de test" << endl;
-    cout << "Entra 3 per veure les puntuacions" << endl;
-    cout << "Entra 4 per sortir del joc" << endl;
+    cout << "   ------------------------------------------------------------------" << endl;
+    cout << endl;
+    cout << "              ** Entra 1 per jugar una partida **" << endl;
+    cout << endl;
+    cout << "              ** Entra 2 per executar el mode de test **" << endl;
+    cout << endl;
+    cout << "              ** Entra 3 per veure les puntuacions **" << endl;
+    cout << endl;
+    cout << "              ** Entra 4 per sortir del joc **" << endl;
+    cout << endl;
+    cout << "   ------------------------------------------------------------------" << endl;
 }
 
 void llegeixNomFitxers(string& nomInicial, string& nomFigures, string& nomMoviments)
 {
-    cout << "Nom del fitxer amb l'estat inicial del tauler: ";
+    cout << "Insereix el nom del fitxer amb l'estat inicial: ";
     getline(cin, nomInicial);
     nomInicial = "./data/Games/" + nomInicial;
-    cout << "Nom del fitxer amb la sequencia de figures: ";
+    cout << "Insereix el nom del fitxer amb les figures: ";
     getline(cin, nomFigures);
     nomFigures = "./data/Games/" + nomFigures;
-    cout << "Nom del fitxer amb la sequencia de moviments: ";
+    cout << "Insereix el nom del fitxer amb els moviments de les figures: ";
     getline(cin, nomMoviments);
     nomMoviments = "./data/Games/" + nomMoviments;
 }
@@ -68,7 +75,7 @@ int main(int argc, const char* argv[])
         case '1':
             PlaySound(TEXT("./data/Audio/tetris-theme-korobeiniki-rearranged-arr-for-strings-185592.wav"), NULL, SND_FILENAME | SND_LOOP | SND_ASYNC);
             punts = tetris.jocPartida(pantalla, MODE_NORMAL, "", "", "");
-            cout << "Nom del jugador: ";
+            cout << "Insereix el nom del jugador: ";
             cin >> nomJugador;
             tetris.actualitzaPunts(nomJugador, punts);
             break;
@@ -84,7 +91,8 @@ int main(int argc, const char* argv[])
             sortir = true;
             break;
         default:
-            cout << "OPCIO INCORRECTA" << endl;
+            cout << endl;
+            cout << "ERROR: OPCIO NO VALIDA. TORNA A ESCOLLIR UNA OPCIO." << endl;
         }
     }
     tetris.llistaPunts("./data/Games/puntuacions.txt");

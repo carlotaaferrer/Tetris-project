@@ -3,17 +3,22 @@
 class LlistaMoviment
 {
 public:
-	LlistaMoviment() { m_primer = nullptr; }
-	~LlistaMoviment();
-	LlistaMoviment(const LlistaMoviment& l);
-	LlistaMoviment& operator=(const LlistaMoviment& l);
+
+
+	bool esBuida() const { return m_moviment1 == nullptr; }
 	NodeMoviment* insereix(const TipusMoviment& pt);
 	void elimina();
-	int getNElements() const;
-	TipusMoviment getPrimer() const { return m_primer->getValor(); }
-	bool esBuida() const { return m_primer == nullptr; }
+
+	LlistaMoviment(const LlistaMoviment& l);
+	LlistaMoviment& operator=(const LlistaMoviment& l);
+
+	TipusMoviment getMoviment1() const { return m_moviment1->getNumero(); }
+	int getMoviments() const;
+
+	LlistaMoviment() { m_moviment1 = nullptr; }
+	~LlistaMoviment();
 
 private:
-	NodeMoviment* m_primer;
-	NodeMoviment* m_ultim;
+	NodeMoviment* m_moviment1;
+	NodeMoviment* m_moviment2;
 };

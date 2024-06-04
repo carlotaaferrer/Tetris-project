@@ -95,7 +95,9 @@ void Partida::actualitzaPartida(double deltaTime)
     else
     {
         if (Keyboard_GetKeyTrg(KEYBOARD_DOWN))
+        {
             m_joc.girarFigura(GIR_ANTI_HORARI);
+        }
     }
 
 
@@ -141,7 +143,7 @@ void Partida::actualitzaProva(double deltaTime)
         }
         else
         {
-            moviment = m_moviment.getPrimer();
+            moviment = m_moviment.getMoviment1();
             m_moviment.elimina();
 
             switch (moviment)
@@ -233,7 +235,7 @@ void Partida::actualitza(double deltaTime)
 
     if (m_partidaPerdida)
     {
-        GraphicManager::getInstance()->drawSprite(GRAFIC_END_GAME, 15, 0, false);
+        GraphicManager::getInstance()->drawSprite(GRAFIC_END_GAME, 0, 0, false);
     }
 }
 

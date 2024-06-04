@@ -36,6 +36,7 @@ public:
 	void inicialitzaMovimentsProva(const string& nomFitxer);
 
 	int getPuntuacio() const { return m_puntuacio; }
+	bool getPartidaPerduda() const { return m_partidaPerdida; }
 
 private:
 	Joc m_joc;

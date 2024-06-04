@@ -3,17 +3,23 @@
 class LlistaFigura
 {
 public:
-	LlistaFigura() { m_primer = nullptr; }
-	~LlistaFigura();
-	LlistaFigura(const LlistaFigura& l);
+
+
+
+	InfoFigura getPrimer() const { return moviment1->getNumero(); }
+	void elimina();
+
 	LlistaFigura& operator=(const LlistaFigura& l);
 	NodeFigura* insereix(const InfoFigura& pt);
-	void elimina();
-	int getNElements() const;
-	InfoFigura getPrimer() const { return m_primer->getValor(); }
-	bool esBuida() const { return m_primer == nullptr; }
+	bool esBuida() const { return moviment1 == nullptr; }
+
+	LlistaFigura() { moviment1 = nullptr; }
+	~LlistaFigura();
+	LlistaFigura(const LlistaFigura& l);
+
+	int getmoviments() const;
 
 private:
-	NodeFigura* m_primer;
-	NodeFigura* m_ultim;
+	NodeFigura* moviment1;
+	NodeFigura* moviment2;
 };

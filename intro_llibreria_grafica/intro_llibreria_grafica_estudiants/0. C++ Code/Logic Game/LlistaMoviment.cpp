@@ -1,23 +1,25 @@
-
-
 #include "LlistaMoviment.h"
 
 LlistaMoviment::~LlistaMoviment()
 {
-	while (m_primer != nullptr)
+	while (m_moviment1 != nullptr)
+	{
 		elimina();
+	}
 }
 
 LlistaMoviment::LlistaMoviment(const LlistaMoviment& l)
 {
-	m_primer = nullptr;
-	m_ultim = nullptr;
-	NodeMoviment* aux = l.m_primer;
-	NodeMoviment* aux_nova = m_primer;
-	while (aux != nullptr)
+	m_moviment1 = nullptr;
+	m_moviment2 = nullptr;
+
+	NodeMoviment* movimentProva1 = l.m_moviment1;
+	NodeMoviment* movimentProva2 = m_moviment1;
+
+	while (movimentProva1 != nullptr)
 	{
-		aux_nova = insereix(aux->getValor());
-		aux = aux->getNext();
+		movimentProva2 = insereix(movimentProva1->getNumero());
+		movimentProva1 = movimentProva1->getSeguentMoviment();
 	}
 
 }
@@ -26,66 +28,72 @@ LlistaMoviment& LlistaMoviment::operator=(const LlistaMoviment& l)
 {
 	if (this != &l)
 	{
-		while (m_primer != nullptr)
-			elimina();
-		NodeMoviment* aux = l.m_primer;
-		NodeMoviment* aux_nova = m_primer;
-		while (aux != nullptr)
+		while (m_moviment1 != nullptr)
 		{
-			aux_nova = insereix(aux->getValor());
-			aux = aux->getNext();
+			elimina();
+		}
+
+		NodeMoviment* movimentProva1 = l.m_moviment1;
+		NodeMoviment* movimentProva2 = m_moviment1;
+
+		while (movimentProva1 != nullptr)
+		{
+			movimentProva2 = insereix(movimentProva1->getNumero());
+			movimentProva1 = movimentProva1->getSeguentMoviment();
 		}
 	}
 	return *this;
 }
 
-NodeMoviment* LlistaMoviment::insereix(const TipusMoviment& valor)
+NodeMoviment* LlistaMoviment::insereix(const TipusMoviment& numero)
 {
-	NodeMoviment* aux = new NodeMoviment;
-	if (aux != nullptr)
+	NodeMoviment* movimentProva = new NodeMoviment;
+	if (movimentProva != nullptr)
 	{
-		aux->setValor(valor);
-		aux->setNext(nullptr);
-		if (m_primer == nullptr)
+		movimentProva->setNumero(numero);
+		movimentProva->setSeguentMoviment(nullptr);
+
+		if (m_moviment1 == nullptr)
 		{
-			m_primer = aux;
+			m_moviment1 = movimentProva;
 		}
 		else
 		{
-			m_ultim->setNext(aux);
+			m_moviment2->setSeguentMoviment(movimentProva);
 		}
-		m_ultim = aux;
+		m_moviment2 = movimentProva;
 	}
 
-	return aux;
+	return movimentProva;
 }
 
 void LlistaMoviment::elimina()
 {
-	NodeMoviment* aux;
-	if (m_primer == m_ultim)
+	NodeMoviment* movimentProva;
+	if (m_moviment1 == m_moviment2)
 	{
-		delete m_primer;
-		m_primer = nullptr;
-		m_ultim = nullptr;
+		delete m_moviment1;
+		m_moviment1 = nullptr;
+		m_moviment2 = nullptr;
 	}
 	else
 	{
-		aux = m_primer->getNext();
-		delete m_primer;
-		m_primer = aux;
+		movimentProva = m_moviment1->getSeguentMoviment();
+		delete m_moviment1;
+		m_moviment1 = movimentProva;
 	}
 }
 
-int LlistaMoviment::getNElements() const
+int LlistaMoviment::getMoviments() const
 {
-	int nElements = 0;
-	NodeMoviment* aux = m_primer;
-	while (aux != NULL)
+	int tipus = 0;
+	NodeMoviment* movimentProva = m_moviment1;
+
+	while (movimentProva != NULL)
 	{
-		nElements++;
-		aux = aux->getNext();
+		tipus++;
+		movimentProva = movimentProva->getSeguentMoviment();
 	}
 
-	return nElements;
+	return tipus;
 }

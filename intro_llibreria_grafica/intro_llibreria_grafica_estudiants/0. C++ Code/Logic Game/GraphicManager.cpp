@@ -109,7 +109,7 @@ string GraphicManager::getFontPath(FONT_NAME name) {
     case FONT_GREEN_30:
     case FONT_RED_30:
     case FONT_WHITE_30:
-        path = "data/Fonts/FreeSans.ttf";
+        path = "data/Fonts/Monocraft.ttf";
         break;
 
     default:
