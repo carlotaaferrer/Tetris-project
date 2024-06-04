@@ -10,7 +10,7 @@ class Figura
 {
 public:
 
-    Figura() : m_tipus(NO_FIGURA), m_color(NO_COLOR), m_llargada(0), m_alcada(0), m_fila(0), m_columna(0), m_gir(0) {}
+    Figura() : m_tipus(NO_FIGURA), m_color(NO_COLOR), m_llargada(0), m_alcada(0), m_fila(0), m_columna(0), m_gir(0) { recuperaForma(); }
 
     Figura(TipusFigura tipus, ColorFigura color, int llargada, int alcada, int fila, int columna, int gir) :
         m_tipus(tipus), m_color(color), m_llargada(llargada), m_alcada(alcada), m_fila(fila), m_columna(columna), m_gir(gir)

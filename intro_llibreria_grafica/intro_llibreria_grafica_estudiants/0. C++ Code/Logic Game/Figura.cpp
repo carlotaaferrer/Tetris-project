@@ -1,19 +1,5 @@
 #include "Figura.h"
 
-void Figura::dibuixaFigura()
-{
-	for (int i = 0; i < m_alcada; i++)
-	{
-		for (int j = 0; j < m_llargada; j++)
-		{
-			if (m_posicioActual[i][j] != 0)
-			{
-				dibuixaQuadrat(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT), POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
-			}
-		}
-	}
-}
-
 void Figura::recuperaForma()
 {
 	for (int i = 0; i < m_alcada; i++)
@@ -236,6 +222,20 @@ void Figura::invertirFiles()
 			invertida = m_posicioActual[primera][i];
 			m_posicioActual[primera][i] = m_posicioActual[segona][i];
 			m_posicioActual[segona][i] = invertida;
+		}
+	}
+}
+
+void Figura::dibuixaFigura()
+{
+	for (int i = 0; i < m_alcada; i++)
+	{
+		for (int j = 0; j < m_llargada; j++)
+		{
+			if (m_posicioActual[i][j] != 0)
+			{
+				dibuixaQuadrat(m_color, POS_X_TAULER + ((m_columna + j) * MIDA_QUADRAT), POS_Y_TAULER + ((m_fila - 1 + i) * MIDA_QUADRAT));
+			}
 		}
 	}
 }
