@@ -1,7 +1,7 @@
 #include "InfoJoc.h"
 #include "GraphicManager.h"
 
-void dibuixaQuadrat(ColorFigura color, int posX, int posY)
+void bloc(ColorFigura color, int posX, int posY)
 {
 	IMAGE_NAME grafic;
 

@@ -74,6 +74,6 @@ const int POS_X_FINAL_JOC = 120;
 const int POS_Y_FINAL_JOC = 300;
 
 
-void dibuixaQuadrat(ColorFigura color, int posX, int posY);
+void bloc(ColorFigura color, int posX, int posY);
 
 #endif

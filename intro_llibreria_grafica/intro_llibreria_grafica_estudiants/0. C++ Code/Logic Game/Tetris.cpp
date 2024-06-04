@@ -10,99 +10,120 @@ using namespace std;
 #include "../Graphic Lib/libreria.h"
 #include "../Graphic Lib/NFont/NFont.h"
 
+
+
 Tetris::Tetris(const string& fitxerPuntuacions)
 {
     ifstream fitxer;
+    Punts punt;
     fitxer.open(fitxerPuntuacions);
+
     if (fitxer.is_open())
     {
-        Punts p;
-        fitxer >> p.nom >> p.punts;
+        fitxer >> punt.nom >> punt.punts;
+
         while (!fitxer.eof())
         {
-            m_punt.push_back(p);
-            fitxer >> p.nom >> p.punts;
+            m_punt.push_back(punt);
+            fitxer >> punt.nom >> punt.punts;
         }
+
         fitxer.close();
     }
 }
 
 void Tetris::puntuacio()
 {
-    list<Punts>::iterator it = m_punt.begin();
-    int ordre = 1;
+    int i = 1;
+    list<Punts>::iterator iterador = m_punt.begin();
+
     cout << endl;
-    cout << "LLISTAT DE PUNTUACIONS" << endl;
-    cout << "======================" << endl;
-    while (it != m_punt.end())
+
+    cout << ".______    __    __  .__   __. .___________. __    __       ___        ______  __    ______   .__   __.      _______." << endl;
+    cout << "|   _  /  |  |  |  | |  / |  | |           ||  |  |  |     /   /      /      ||  |  /  __  /  |  / |  |     /       |" << endl;
+    cout << "|  |_)  | |  |  |  | |   /|  | `---|  |----`|  |  |  |    /  ^  /    |  ,----'|  | |  |  |  | |   /|  |    |   (----`" << endl;
+    cout << "|   ___/  |  |  |  | |  . `  |     |  |     |  |  |  |   /  /_/  /   |  |     |  | |  |  |  | |  . `  |     /   /    " << endl;
+    cout << "|  |      |  `--'  | |  |/   |     |  |     |  `--'  |  /  _____  /  |  `----.|  | |  `--'  | |  |/   | .----)   |   " << endl;
+    cout << "| _|       /______/  |__| /__|     |__|      /______/  /__/     /__/  /______||__|  /______/  |__| /__| |_______/    " << endl;
+
+    cout << endl;
+
+    cout << "---------------------------------------------------------------------------------------------------------------------" << endl;
+
+    while (iterador != m_punt.end())
     {
-        cout << ordre << ". " << it->nom << " " << it->punts << endl;
-        ordre++;
-        it++;
+        cout << i << ". " << iterador->nom << " " << iterador->punts << endl;
+        i++;
+        iterador++;
     }
     cout << endl;
+
+}
+
+int Tetris::jocPartida(Screen& pantalla, ModeJoc mode, const string& nomFitxerInicial, const string& nomFitxerFigures, const string& nomFitxerMoviments)
+{
+    pantalla.show();
+
+    Partida game(mode);
+    game.inicialitzaPartida(nomFitxerInicial, nomFitxerFigures, nomFitxerMoviments);
+
+    Uint64 i = SDL_GetPerformanceCounter();
+    Uint64 j = 0;
+    double deltaTime = 0;
+
+    while (!Keyboard_GetKeyTrg(KEYBOARD_ESCAPE))
+    {
+        j = i;
+        i = SDL_GetPerformanceCounter();
+        deltaTime = (double)((i - j) / (double)SDL_GetPerformanceFrequency());
+        pantalla.processEvents();
+        game.actualitza(deltaTime);
+        pantalla.update();
+    }
+
+    int punts = game.getPuntuacio();
+
+    return punts;
+}
+
+void Tetris::actualitzaPunts(const string& nom, int punts)
+{
+    list<Punts>::iterator iterador = m_punt.begin();
+    bool puntTrobat = false;
+    Punts punt;
+
+    while (!puntTrobat && (iterador != m_punt.end()))
+    {
+        if (iterador->punts > punts)
+        {
+            puntTrobat = true;
+        }
+        else
+        {
+            iterador++;
+        }
+    }
+
+    punt.nom = nom;
+    punt.punts = punts;
+    m_punt.insert(iterador, punt);
 }
 
 void Tetris::llistaPunts(const string& nomFitxer)
 {
     ofstream fitxer;
     fitxer.open(nomFitxer);
-    list<Punts>::iterator it = m_punt.begin();
-    while (it != m_punt.end())
+    list<Punts>::iterator iterador = m_punt.begin();
+
+    while (iterador != m_punt.end())
     {
-        fitxer << it->nom << " " << it->punts << endl;
-        it++;
+        fitxer << iterador->nom << " " << iterador->punts << endl;
+        iterador++;
     }
+
     fitxer.close();
 }
 
 
-void Tetris::actualitzaPunts(const string& nom, int punts)
-{
-    list<Punts>::iterator it = m_punt.begin();
-    bool trobat = false;
-    while (!trobat && (it != m_punt.end()))
-    {
-        if (it->punts > punts)
-            trobat = true;
-        else
-            it++;
-    }
-    Punts p;
-    p.nom = nom;
-    p.punts = punts;
-    m_punt.insert(it, p);
-}
 
-int Tetris::jocPartida(Screen& pantalla, ModeJoc mode, const string& nomFitxerInicial, const string& nomFitxerFigures, const string& nomFitxerMoviments)
-{
-    //Mostrem la finestra grafica
-    pantalla.show();
 
-    Partida game(mode);
-    game.inicialitzaPartida(nomFitxerInicial, nomFitxerFigures, nomFitxerMoviments);
-
-    Uint64 NOW = SDL_GetPerformanceCounter();
-    Uint64 LAST = 0;
-    double deltaTime = 0;
-
-    do
-    {
-        LAST = NOW;
-        NOW = SDL_GetPerformanceCounter();
-        deltaTime = (double)((NOW - LAST) / (double)SDL_GetPerformanceFrequency());
-
-        // Captura tots els events de ratolí i teclat de l'ultim cicle
-        pantalla.processEvents();
-
-        game.actualitza(deltaTime);
-
-        // Actualitza la pantalla
-        pantalla.update();
-
-    } while (!Keyboard_GetKeyTrg(KEYBOARD_ESCAPE));
-    // Sortim del bucle si pressionem ESC
-    int punts = game.getPuntuacio();
-
-    return punts;
-}

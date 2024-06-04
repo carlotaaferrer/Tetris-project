@@ -1,37 +1,37 @@
-//
-//  main.cpp
-//
-//  Copyright � 2018 Compiled Creations Limited. All rights reserved.
-//
-
-
 #include <iostream>
 #include <string>
-#include <conio.h>      /* getch */ 
+#include <conio.h>
 #include "./Tetris.h"
 #include <mmsystem.h> 
 #pragma comment(lib, "winmm.lib")
 
-//Definicio necesaria per poder incloure la llibreria i que trobi el main
 #define SDL_MAIN_HANDLED
 #include <windows.h>
-//Llibreria grafica
+
 #include "../Graphic Lib/libreria.h"
 #include "../Graphic Lib/NFont/NFont.h"
+
 using namespace std;
 
-
-void mostraOpcions()
+void mostraMenu()
 {
     cout << endl;
-    cout << "MENU PRINCIPAL" << endl;
-    cout << "==============" << endl;
-    cout << "1. Joc en mode normal" << endl;
-    cout << "2. Joc en mode test" << endl;
-    cout << "3. Mostrar puntuacions" << endl;
-    cout << "4. Sortir" << endl;
-}
 
+    cout << ".___________. ________.___________..______       __       _______." << endl;
+    cout << "|           ||   ____||           ||   _  /     |  |     /       |" << endl;
+    cout << "`---|  |----`|  |__   `---|  |----`|  |_)  |    |  |    |   (----`" << endl;
+    cout << "    |  |     |   __|      |  |     |      /     |  |     /   / " << endl;
+    cout << "    |  |     |  |____     |  |     |  |/  (----.|  | .----)   | " << endl;
+    cout << "    |__|     |_______|    |__|     | _| `._____||__| |_______/ " << endl;
+
+    cout << endl;
+
+    cout << "------------------------------------------------------------------" << endl;
+    cout << "Entra 1 per jugar una partida" << endl;
+    cout << "Entra 2 per executar el mode de test" << endl;
+    cout << "Entra 3 per veure les puntuacions" << endl;
+    cout << "Entra 4 per sortir del joc" << endl;
+}
 
 void llegeixNomFitxers(string& nomInicial, string& nomFigures, string& nomMoviments)
 {
@@ -46,14 +46,11 @@ void llegeixNomFitxers(string& nomInicial, string& nomFigures, string& nomMovime
     nomMoviments = "./data/Games/" + nomMoviments;
 }
 
-
 int main(int argc, const char* argv[])
 {
-    //Instruccions necesaries per poder incloure la llibreria i que trobi el main
     SDL_SetMainReady();
     SDL_Init(SDL_INIT_VIDEO);
 
-    //Inicialitza un objecte de la classe Screen que s'utilitza per gestionar la finestra grafica
     Screen pantalla(SCREEN_SIZE_X, SCREEN_SIZE_Y);
 
     Tetris tetris("./data/Games/puntuacions.txt");
@@ -63,8 +60,9 @@ int main(int argc, const char* argv[])
 
     while (!sortir)
     {
-        mostraOpcions();
+        mostraMenu();
         char opcio = _getch();
+
         switch (opcio)
         {
         case '1':
@@ -91,7 +89,6 @@ int main(int argc, const char* argv[])
     }
     tetris.llistaPunts("./data/Games/puntuacions.txt");
 
-    //Instruccio necesaria per alliberar els recursos de la llibreria 
     SDL_Quit();
 
     return 0;
